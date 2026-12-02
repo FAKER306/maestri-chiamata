@@ -1,0 +1,2887 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAESTRI DELLA CHIAMATA — Transcom • PayPal</title>
+  <style>
+    :root {
+      --bg-void: #010208;
+      --bg-deep: #03091e;
+      --bg-royal: #091d54;
+      --gold-1: #fff8c9;
+      --gold-2: #f6c445;
+      --gold-3: #b87a08;
+      --silver-1: #f8fafc;
+      --silver-2: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #22c55e;
+      --red: #ef4444;
+      --amber: #f97316;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-tv: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    input, textarea, select, pre, code { user-select: text; font-family: var(--font-sans); }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 38% 36%, #0f2c7a 0%, var(--bg-deep) 52%, var(--bg-void) 100%);
+      color: #f8fafc;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ==================== STUDIO SCENOGRAPHY ==================== */
+    .studio-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 52px 52px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .spotlight {
+      position: fixed;
+      top: -30vh;
+      width: 34vw;
+      height: 160vh;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(42px);
+      opacity: 0.3;
+      transform-origin: top center;
+    }
+    .spotlight-left {
+      left: 2vw;
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.65), rgba(30, 64, 175, 0.08) 70%, transparent);
+      animation: sweepL 9s ease-in-out infinite alternate;
+    }
+    .spotlight-right {
+      right: 22vw;
+      background: linear-gradient(180deg, rgba(246, 196, 69, 0.52), rgba(30, 64, 175, 0.08) 70%, transparent);
+      animation: sweepR 11s ease-in-out infinite alternate;
+    }
+    @keyframes sweepL { from { transform: rotate(-18deg); } to { transform: rotate(14deg); } }
+    @keyframes sweepR { from { transform: rotate(18deg); } to { transform: rotate(-14deg); } }
+
+    .studio-medallion-bg {
+      position: fixed;
+      left: 38%;
+      top: 44%;
+      width: min(68vh, 620px);
+      height: min(68vh, 620px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px solid rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 80px rgba(14, 65, 175, 0.32), inset 0 0 60px rgba(246, 196, 69, 0.08);
+      background:
+        radial-gradient(circle, rgba(16, 48, 128, 0.32) 0%, rgba(4, 13, 42, 0.15) 55%, transparent 72%),
+        repeating-conic-gradient(from 0deg, rgba(246, 196, 69, 0.05) 0deg 6deg, transparent 6deg 15deg);
+      pointer-events: none;
+      z-index: 0;
+      animation: slowSpin 60s linear infinite;
+    }
+    @keyframes slowSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    #lights-down-veil {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 38% 36%, transparent 25%, rgba(0, 0, 0, 0.72) 100%);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+    }
+    body.lights-down #lights-down-veil { opacity: 1; }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 95; }
+
+    /* ==================== ELEGANT LUXURY BRAND BADGE ==================== */
+    .white-brand-badge {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 62%, #E2E8F0 100%);
+      color: #090D16;
+      border: 2px solid #F6C445;
+      box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.55),
+        0 0 24px rgba(246, 196, 69, 0.38),
+        inset 0 1px 0 #FFFFFF,
+        inset 0 -2px 5px rgba(15, 23, 42, 0.12);
+      font-family: var(--font-sans);
+      font-weight: 900;
+      font-size: 1.06rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .brand-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-emblem-t {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #F6C445;
+      border: 1px solid rgba(246, 196, 69, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-tv);
+      font-size: 0.86rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    .brand-emblem-p {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #090D16 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(9, 13, 22, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0;
+      box-shadow: 0 2px 6px rgba(9, 13, 22, 0.3);
+    }
+    .brand-word-transcom {
+      color: #090D16;
+      font-weight: 900;
+    }
+    .brand-word-paypal {
+      color: #090D16;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    .brand-divider {
+      width: 1.5px;
+      height: 20px;
+      background: linear-gradient(180deg, transparent, #B87A08, transparent);
+      display: inline-block;
+    }
+    .white-brand-badge.sm {
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      gap: 10px;
+      border-width: 1.5px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 14px rgba(246, 196, 69, 0.28);
+    }
+    .white-brand-badge.sm .brand-emblem-t,
+    .white-brand-badge.sm .brand-emblem-p {
+      width: 19px;
+      height: 19px;
+      font-size: 0.72rem;
+      border-radius: 5px;
+    }
+    .white-brand-badge.sm .brand-divider {
+      height: 15px;
+    }
+
+    /* ==================== GOLD TITLE & BUTTONS ==================== */
+    .tv-gold-title {
+      font-family: var(--font-tv);
+      font-weight: 900;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFF8C9 0%, #F6C445 48%, #B87A08 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(246, 196, 69, 0.38));
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #FFF8C9 0%, #F6C445 48%, #B87A08 100%);
+      color: #020617;
+      border: 1.5px solid #FEF9C3;
+      border-radius: 14px;
+      font-family: var(--font-tv);
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(246, 196, 69, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.08); box-shadow: 0 0 38px rgba(246, 196, 69, 0.85); transform: translateY(-1px); }
+    .btn-gold:active { transform: translateY(0); }
+
+    .btn-studio {
+      background: rgba(10, 22, 56, 0.9);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-studio:hover { background: rgba(23, 52, 125, 0.88); border-color: #F6C445; color: #FFF8C9; }
+
+    /* ==================== SCREEN 1: WELCOME STUDIO ==================== */
+    #screen-welcome {
+      position: relative;
+      z-index: 10;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .welcome-card {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(180deg, rgba(8, 22, 62, 0.94) 0%, rgba(2, 7, 24, 0.98) 100%);
+      border: 2px solid #F6C445;
+      border-radius: 28px;
+      padding: 28px 34px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88), 0 0 42px rgba(246, 196, 69, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .welcome-top3-box {
+      background: rgba(4, 12, 36, 0.85);
+      border: 1.5px solid rgba(246, 196, 69, 0.42);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin: 12px 0 16px 0;
+    }
+    .welcome-top3-title {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #F6C445;
+      margin-bottom: 8px;
+    }
+    .welcome-top3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .top3-card {
+      background: linear-gradient(180deg, rgba(15, 32, 82, 0.85) 0%, rgba(6, 14, 38, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .top3-card.rank-1 { border-color: rgba(246, 196, 69, 0.75); background: linear-gradient(180deg, rgba(246, 196, 69, 0.18), rgba(15, 23, 42, 0.92)); }
+    .top3-card.rank-2 { border-color: rgba(226, 232, 240, 0.55); }
+    .top3-card.rank-3 { border-color: rgba(217, 119, 6, 0.55); }
+    .top3-medal { font-size: 1.15rem; line-height: 1.1; }
+    .top3-name { font-size: 0.78rem; font-weight: 800; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .top3-grade { font-size: 0.68rem; font-weight: 700; color: #F6C445; }
+    .top3-time { font-family: monospace; font-size: 0.7rem; font-weight: 800; color: #38bdf8; margin-top: 1px; }
+
+    .welcome-desc {
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+      margin: 12px 0 18px 0;
+    }
+    .welcome-desc strong { color: #FFF8C9; }
+
+    .welcome-grid-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: left;
+      margin-bottom: 18px;
+    }
+    .studio-label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #93c5fd;
+      margin-bottom: 5px;
+    }
+    .studio-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(4, 11, 32, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .studio-input:focus {
+      border-color: #F6C445;
+      box-shadow: 0 0 14px rgba(246, 196, 69, 0.35);
+    }
+    .welcome-error {
+      background: rgba(220, 38, 38, 0.22);
+      border: 1px solid #f87171;
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .welcome-top-controls {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==================== SCREEN 2: MAIN TV GAME STAGE ==================== */
+    #screen-game {
+      position: relative;
+      z-index: 10;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .studio-topbar {
+      height: 54px;
+      flex-shrink: 0;
+      padding: 0 18px;
+      background: rgba(2, 7, 24, 0.92);
+      border-bottom: 1.5px solid rgba(246, 196, 69, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .callflow-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cf-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      color: #94a3b8;
+      transition: all 0.2s ease;
+    }
+    .cf-pill.active {
+      background: linear-gradient(180deg, #F6C445, #d97706);
+      border-color: #FEF9C3;
+      color: #020617;
+      box-shadow: 0 0 14px rgba(246, 196, 69, 0.65);
+    }
+    @media (max-width: 1180px) {
+      .callflow-pills { display: none; }
+    }
+
+    .stage-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .stage-left {
+      padding: 12px 20px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .center-hud {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Live Mini Top-3 Podium Inside Studio */
+    .stage-hud-wrap {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .studio-top3-widget {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 245px;
+      background: linear-gradient(180deg, rgba(11, 28, 77, 0.88) 0%, rgba(2, 8, 28, 0.95) 100%);
+      border: 1.5px solid rgba(246, 196, 69, 0.5);
+      border-radius: 16px;
+      padding: 8px 11px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 14px rgba(56, 189, 248, 0.16);
+      z-index: 5;
+    }
+    .studio-top3-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #F6C445;
+      padding-bottom: 5px;
+      margin-bottom: 5px;
+      border-bottom: 1px solid rgba(246, 196, 69, 0.28);
+    }
+    .studio-top3-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .studio-top3-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.72rem;
+      padding: 3px 6px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .studio-top3-row.rank-1 {
+      border-color: rgba(246, 196, 69, 0.65);
+      background: rgba(246, 196, 69, 0.14);
+    }
+    .studio-top3-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .studio-top3-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .studio-top3-right {
+      flex-shrink: 0;
+      font-family: monospace;
+      font-size: 0.67rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    @media (max-width: 1120px) {
+      .studio-top3-widget { display: none; }
+    }
+
+    .timer-medallion {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0b1e56 0%, #03091e 75%, #010208 100%);
+      border: 3px solid #F6C445;
+      box-shadow: 0 0 32px rgba(246, 196, 69, 0.42), inset 0 0 18px rgba(56, 189, 248, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .timer-medallion svg {
+      position: absolute;
+      inset: 3px;
+      width: calc(100% - 6px);
+      height: calc(100% - 6px);
+      transform: rotate(-90deg);
+    }
+    .timer-num {
+      font-family: "Courier New", Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.52rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #FFF8C9;
+      line-height: 1;
+      z-index: 2;
+    }
+    .timer-ms {
+      font-size: 0.98rem;
+      color: #38bdf8;
+      font-weight: 900;
+    }
+    .timer-medallion.urgent .timer-ms { color: #fca5a5; }
+    .timer-sub {
+      font-size: 0.62rem;
+      font-weight: 900;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-top: 2px;
+      z-index: 2;
+    }
+    .timer-medallion.urgent {
+      border-color: #ef4444;
+      box-shadow: 0 0 36px rgba(239, 68, 68, 0.85);
+      animation: pulseUrgent 0.55s ease-in-out infinite alternate;
+    }
+    .timer-medallion.urgent .timer-num { color: #fca5a5; }
+    @keyframes pulseUrgent { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+    /* 3 Oval Lifelines Underneath Timer */
+    .lifelines-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .lifeline-oval {
+      position: relative;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #17368a 0%, #071338 55%, #122b70 100%);
+      border: 2px solid #93c5fd;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      font-family: var(--font-tv);
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .lifeline-oval:hover:not(.used):not(:disabled) {
+      border-color: #F6C445;
+      color: #FFF8C9;
+      box-shadow: 0 0 22px rgba(246, 196, 69, 0.7);
+      transform: translateY(-1px);
+    }
+    .lifeline-oval.used {
+      opacity: 0.42;
+      cursor: not-allowed;
+      border-color: #64748b;
+    }
+    .lifeline-oval.used::after {
+      content: "✕";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ef4444;
+      font-size: 1.55rem;
+      font-weight: 900;
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.95);
+    }
+
+    /* Status & Applause Emoticon Banner */
+    .studio-banner {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .banner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: rgba(7, 19, 56, 0.92);
+      border: 1.5px solid rgba(56, 189, 248, 0.5);
+      color: #bae6fd;
+    }
+    .banner-pill.lock {
+      background: linear-gradient(180deg, #f97316, #c2410c);
+      border-color: #fed7aa;
+      color: #fff;
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.75);
+    }
+    .banner-pill.win {
+      background: linear-gradient(180deg, #16a34a, #14532d);
+      border-color: #86efac;
+      color: #fff;
+      box-shadow: 0 0 24px rgba(34, 197, 94, 0.8);
+    }
+    .banner-pill.lose {
+      background: linear-gradient(180deg, #dc2626, #7f1d1d);
+      border-color: #fca5a5;
+      color: #fff;
+    }
+
+    .clap-emoji-burst {
+      display: inline-block;
+      font-size: 1.45rem;
+      animation: clapBounce 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes clapBounce {
+      from { transform: scale(0.92) rotate(-10deg); }
+      to { transform: scale(1.25) rotate(10deg); }
+    }
+
+    /* Floating Clapping Emoticons Overlay */
+    #applause-emoji-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      overflow: hidden;
+    }
+    .floating-clap {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: floatClapUp 1.65s ease-out forwards;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+    }
+    @keyframes floatClapUp {
+      0% { transform: translateY(30px) scale(0.6) rotate(-12deg); opacity: 0; }
+      25% { opacity: 1; transform: translateY(-10px) scale(1.2) rotate(10deg); }
+      60% { transform: translateY(-65px) scale(1.05) rotate(-8deg); opacity: 1; }
+      100% { transform: translateY(-130px) scale(1.25) rotate(6deg); opacity: 0; }
+    }
+
+    /* Hexagonal Question & Answer Boxes with Laser Lines */
+    .laser-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .laser-row::before, .laser-row::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.85));
+    }
+    .laser-row::after {
+      background: linear-gradient(90deg, rgba(147, 197, 253, 0.85), transparent);
+    }
+
+    .hex-question-wrap {
+      width: 97%;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+    }
+    .hex-question {
+      background: linear-gradient(180deg, #0d225c 0%, #040c29 50%, #0d225c 100%);
+      border: 2.5px solid #60a5fa;
+      clip-path: polygon(28px 0%, calc(100% - 28px) 0%, 100% 50%, calc(100% - 28px) 100%, 28px 100%, 0% 50%);
+      padding: 24px 46px;
+      text-align: center;
+      min-height: 122px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .q-meta-tag {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #F6C445;
+    }
+    .q-main-text {
+      font-size: clamp(1.18rem, 1.85vw, 1.62rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+    }
+
+    .answers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px 16px;
+      width: 97%;
+      margin: -4px auto 12px auto;
+    }
+
+    .hex-ans-wrap {
+      width: 100%;
+      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.3));
+    }
+    .hex-ans {
+      width: 100%;
+      min-height: 60px;
+      background: linear-gradient(180deg, #0b1c4d 0%, #040b24 50%, #0b1c4d 100%);
+      border: 2px solid #60a5fa;
+      clip-path: polygon(18px 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 18px 100%, 0% 50%);
+      padding: 10px 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      color: #ffffff;
+      cursor: pointer;
+      transition: filter 0.15s ease, transform 0.12s ease;
+    }
+    .hex-ans:hover:not(:disabled):not(.state-locked):not(.state-correct):not(.state-wrong) {
+      background: linear-gradient(180deg, #18358a 0%, #0b1a4d 50%, #18358a 100%);
+      filter: brightness(1.12);
+    }
+    .hex-ans:disabled { cursor: default; }
+
+    .ans-diamond { color: #F6C445; font-size: 0.72rem; }
+    .ans-letter { color: #F6C445; font-weight: 900; font-size: 1.05rem; }
+    .ans-text { font-size: clamp(0.84rem, 1.05vw, 0.98rem); font-weight: 700; line-height: 1.25; }
+
+    .hex-ans.eliminated { opacity: 0.18; pointer-events: none; }
+
+    /* TV States: Orange Lock -> Red Wrong + Flashing Green Correct */
+    .hex-ans.state-locked {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 50%, #9a3412 100%) !important;
+      color: #020617 !important;
+      filter: drop-shadow(0 0 22px rgba(249, 115, 22, 0.9));
+    }
+    .hex-ans.state-locked .ans-letter,
+    .hex-ans.state-locked .ans-diamond { color: #020617 !important; }
+
+    .hex-ans.state-correct {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 50%, #14532d 100%) !important;
+      color: #ffffff !important;
+      animation: tvFlashGreen 0.42s ease-in-out infinite alternate;
+    }
+    .hex-ans.state-correct .ans-letter,
+    .hex-ans.state-correct .ans-diamond { color: #fef08a !important; }
+
+    @keyframes tvFlashGreen {
+      from { filter: brightness(0.95) drop-shadow(0 0 12px rgba(34, 197, 94, 0.7)); }
+      to { filter: brightness(1.38) drop-shadow(0 0 28px rgba(74, 222, 128, 1)); }
+    }
+
+    .hex-ans.state-wrong {
+      background: linear-gradient(180deg, #f87171 0%, #dc2626 50%, #7f1d1d 100%) !important;
+      color: #ffffff !important;
+    }
+
+    /* Reveal Answers Trigger Button */
+    .reveal-cta-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    /* ==================== RIGHT SIDEBAR: 20 GRADES LADDER ==================== */
+    .ladder-sidebar {
+      background: linear-gradient(180deg, rgba(3, 9, 30, 0.97) 0%, rgba(1, 3, 14, 0.99) 100%);
+      border-left: 1.5px solid rgba(246, 196, 69, 0.35);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .ladder-header {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #F6C445;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(246, 196, 69, 0.25);
+    }
+    .ladder-list {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4px 0;
+    }
+    .ladder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #93c5fd;
+      line-height: 1.15;
+    }
+    .ladder-row.milestone { color: #FFF8C9; font-weight: 900; }
+    .ladder-row.passed { color: #4ade80; }
+    .ladder-row.current {
+      background: linear-gradient(90deg, #F6C445, #d97706);
+      color: #020617 !important;
+      font-weight: 900;
+      box-shadow: 0 0 14px rgba(246, 196, 69, 0.75);
+    }
+
+    /* ==================== MODALS (ENDGAME, LEADERBOARD, ADMIN) ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(1, 3, 14, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(180deg, #071338 0%, #020617 100%);
+      border: 2px solid #F6C445;
+      border-radius: 24px;
+      padding: 26px 28px;
+      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.92);
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-box.wide { max-width: 980px; text-align: left; }
+
+    .end-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .stat-tile {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 10px 8px;
+    }
+    .stat-tile-lbl { font-size: 0.68rem; text-transform: uppercase; color: #94a3b8; font-weight: 800; }
+    .stat-tile-val { font-size: 1.15rem; font-weight: 900; color: #FFF8C9; margin-top: 2px; }
+
+    .end-review-box {
+      background: rgba(20, 83, 45, 0.35);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+    }
+
+    .coaching-pill-box {
+      width: 97%;
+      margin: 4px auto 0 auto;
+      background: linear-gradient(90deg, rgba(14, 116, 144, 0.32), rgba(7, 19, 56, 0.94), rgba(14, 116, 144, 0.32));
+      border: 1.5px solid #38bdf8;
+      border-radius: 14px;
+      padding: 9px 18px;
+      text-align: center;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+      animation: fadeSlideUp 0.25s ease-out;
+    }
+    .coaching-pill-box.is-error {
+      border-color: #f87171;
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.38), rgba(15, 23, 42, 0.95), rgba(153, 27, 27, 0.38));
+      box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+    }
+    .coaching-pill-title {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 3px;
+    }
+    .coaching-pill-box.is-error .coaching-pill-title { color: #fca5a5; }
+    .coaching-pill-text {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.35;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .phase-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .phase-stat-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+    .phase-bar-track {
+      width: 100%;
+      height: 8px;
+      background: rgba(30, 41, 59, 0.95);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .phase-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .end-actions-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    /* Admin Tabs & Tables */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      padding-bottom: 10px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #cbd5e1;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #F6C445;
+      color: #020617;
+      border-color: #FEF9C3;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .data-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #F6C445;
+      border-bottom: 1px solid rgba(246, 196, 69, 0.35);
+    }
+    .data-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      color: #e2e8f0;
+    }
+    .pill-ok { background: rgba(22, 163, 74, 0.25); color: #4ade80; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; }
+    .pill-ko { background: rgba(220, 38, 38, 0.25); color: #f87171; padding: 2px 8px; border-radius: 999px; font-weight: 800; font-size: 0.72rem; }
+  </style>
+</head>
+<body>
+  <div class="studio-grid"></div>
+  <div class="spotlight spotlight-left"></div>
+  <div class="spotlight spotlight-right"></div>
+  <div class="studio-medallion-bg"></div>
+  <div id="lights-down-veil"></div>
+  <div id="applause-emoji-stage"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ==================== SCREEN 1: WELCOME STUDIO ==================== -->
+  <section id="screen-welcome">
+    <div class="welcome-top-controls">
+      <button id="btn-audio-welcome" class="btn-studio" style="padding: 8px 14px; font-size: 0.8rem;" onclick="toggleAudio()">🔊 Audio ON</button>
+      <button class="btn-studio" style="padding: 8px 14px; font-size: 0.8rem;" onclick="toggleFullscreenMode()">⛶ Schermo Intero</button>
+      <button class="btn-studio" style="padding: 8px 14px; font-size: 0.8rem;" onclick="openLeaderboardModal()">🏆 Classifica</button>
+      <button class="btn-studio" style="padding: 8px 14px; font-size: 0.8rem;" onclick="openAdminGate()">🔒 Area Riservata</button>
+    </div>
+
+    <div class="welcome-card">
+      <div style="margin-bottom: 12px;">
+        <span class="white-brand-badge">
+          <span class="brand-item"><span class="brand-emblem-t">T</span><span class="brand-word-transcom">TRANSCOM</span></span>
+          <span class="brand-divider"></span>
+          <span class="brand-item"><span class="brand-emblem-p">P</span><span class="brand-word-paypal">PayPal</span></span>
+        </span>
+      </div>
+
+      <div class="welcome-top3-box">
+        <div class="welcome-top3-title">🏆 PODIO DEI 3 MIGLIORI IN STUDIO</div>
+        <div id="welcome-top3-grid" class="welcome-top3-grid"></div>
+      </div>
+
+      <h1 class="tv-gold-title" style="font-size: clamp(1.65rem, 3vw, 2.45rem); line-height: 1.12;">
+        MAESTRI DELLA CHIAMATA
+      </h1>
+
+      <p class="welcome-desc">
+        Dimostra il tuo vero livello nel <strong>Call Control</strong>! Il timer scatta appena apri le risposte:
+        <strong>20 gradi</strong> nella <strong>Struttura Chiamata</strong>, solo <strong>3 aiuti 50:50</strong> e <strong>0 errori</strong>.
+        Fin dove riuscirai ad arrivare?
+      </p>
+
+      <div id="welcome-error-box" class="welcome-error hidden"></div>
+
+      <div class="welcome-grid-inputs">
+        <div>
+          <label class="studio-label" for="input-nome">Nome Concorrente</label>
+          <input id="input-nome" class="studio-input" type="text" placeholder="Es. Marco" autocomplete="off" />
+        </div>
+        <div>
+          <label class="studio-label" for="input-cognome">Cognome Concorrente</label>
+          <input id="input-cognome" class="studio-input" type="text" placeholder="Es. Rossi" autocomplete="off" />
+        </div>
+      </div>
+
+      <button class="btn-gold" style="width: 100%; padding: 15px 24px; font-size: 1.08rem;" onclick="startNewGame()">
+        🎬 ENTRA IN STUDIO E INIZIA LA SCALATA
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== SCREEN 2: MAIN TV GAME STAGE ==================== -->
+  <section id="screen-game" class="hidden">
+    <header class="studio-topbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <span class="white-brand-badge sm">
+          <span class="brand-item"><span class="brand-emblem-t">T</span><span class="brand-word-transcom">TRANSCOM</span></span>
+          <span class="brand-divider"></span>
+          <span class="brand-item"><span class="brand-emblem-p">P</span><span class="brand-word-paypal">PayPal</span></span>
+        </span>
+        <span class="tv-gold-title" style="font-size: 0.95rem; letter-spacing: 1.2px;">MAESTRI DELLA CHIAMATA</span>
+      </div>
+
+      <div class="callflow-pills" id="callflow-indicator">
+        <span class="cf-pill" data-phase="1">1. Start Strong</span>
+        <span class="cf-pill" data-phase="2">2. What's Happening?</span>
+        <span class="cf-pill" data-phase="3">3. Smart Solutions</span>
+        <span class="cf-pill" data-phase="4">4. Clever Close</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span id="hud-player-name" style="font-size: 0.8rem; font-weight: 800; color: #FFF8C9; padding-right: 6px;">👤 Concorrente</span>
+        <button id="btn-audio-game" class="btn-studio" style="padding: 6px 11px; font-size: 0.76rem;" onclick="toggleAudio()">🔊 Audio</button>
+        <button class="btn-studio" style="padding: 6px 11px; font-size: 0.76rem;" onclick="toggleFullscreenMode()" title="Attiva/Disattiva Schermo Intero">⛶</button>
+        <button class="btn-studio" style="padding: 6px 11px; font-size: 0.76rem;" onclick="openLeaderboardModal()">🏆 Classifica</button>
+        <button class="btn-studio" style="padding: 6px 11px; font-size: 0.76rem;" onclick="openAdminGate()">🔒 Admin</button>
+      </div>
+    </header>
+
+    <div class="stage-body">
+      <div class="stage-left">
+        <!-- STUDIO LIVE TOP-3 PODIUM + CENTER TIMER + 3 AIUTI 50:50 -->
+        <div class="stage-hud-wrap">
+          <div class="studio-top3-widget" title="Clicca per aprire la classifica completa" onclick="openLeaderboardModal()" style="cursor: pointer;">
+            <div class="studio-top3-header">
+              <span>🏆 PODIO TOP 3 LIVE</span>
+              <span style="color: #7dd3fc; font-size: 0.62rem;">Dettagli ↗</span>
+            </div>
+            <div id="studio-top3-list" class="studio-top3-list"></div>
+          </div>
+
+          <div class="center-hud">
+            <div id="timer-medallion" class="timer-medallion">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="6" />
+                <circle id="timer-ring" cx="50" cy="50" r="45" fill="none" stroke="#F6C445" stroke-width="6" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="0" />
+              </svg>
+              <span id="timer-number" class="timer-num">30<span class="timer-ms">.000</span></span>
+              <span id="timer-status-lbl" class="timer-sub">LETTURA</span>
+            </div>
+
+            <div class="lifelines-row">
+              <button id="ll-0" class="lifeline-oval" onclick="useFiftyFifty(0)">50:50</button>
+              <button id="ll-1" class="lifeline-oval" onclick="useFiftyFifty(1)">50:50</button>
+              <button id="ll-2" class="lifeline-oval" onclick="useFiftyFifty(2)">50:50</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDIO STATUS BANNER -->
+        <div class="studio-banner">
+          <div id="studio-banner-pill" class="banner-pill">
+            📖 Leggi la domanda con calma, poi apri le risposte!
+          </div>
+        </div>
+
+        <!-- COACHING FEEDBACK PILL (APPEARS AFTER ANSWER) -->
+        <div id="coaching-pill-box" class="coaching-pill-box hidden">
+          <div id="coaching-pill-title" class="coaching-pill-title">💡 PILLOLA DI COACHING • UNIVERSAL CALL FLOW</div>
+          <div id="coaching-pill-text" class="coaching-pill-text"></div>
+        </div>
+
+        <!-- QUESTION BOX -->
+        <div class="laser-row">
+          <div class="hex-question-wrap">
+            <div class="hex-question">
+              <div id="q-meta-tag" class="q-meta-tag">LIVELLO 1 / 20 • DEBUTTANTE</div>
+              <div id="q-main-text" class="q-main-text">Caricamento domanda...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- START MATCH IN STUDIO CTA -->
+        <div id="start-match-wrap" class="reveal-cta-wrap hidden">
+          <button class="btn-gold" style="padding: 14px 36px; font-size: 1.05rem;" onclick="beginMatchInStudio()">
+            🚀 INIZIA LA PARTITA
+          </button>
+        </div>
+
+        <!-- REVEAL ANSWERS CTA -->
+        <div id="reveal-cta-wrap" class="reveal-cta-wrap">
+          <button class="btn-gold" style="padding: 12px 30px; font-size: 0.96rem;" onclick="revealAnswersAndStartTimer()">
+            ▶ MOSTRA LE RISPOSTE E AVVIA IL TIMER
+          </button>
+        </div>
+
+        <!-- 4 ANSWERS GRID -->
+        <div id="answers-grid" class="answers-grid hidden">
+          <div class="hex-ans-wrap">
+            <button id="ans-btn-0" class="hex-ans" onclick="handleAnswerClick(0)">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">A:</span>
+              <span id="ans-txt-0" class="ans-text">...</span>
+            </button>
+          </div>
+          <div class="hex-ans-wrap">
+            <button id="ans-btn-1" class="hex-ans" onclick="handleAnswerClick(1)">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">B:</span>
+              <span id="ans-txt-1" class="ans-text">...</span>
+            </button>
+          </div>
+          <div class="hex-ans-wrap">
+            <button id="ans-btn-2" class="hex-ans" onclick="handleAnswerClick(2)">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">C:</span>
+              <span id="ans-txt-2" class="ans-text">...</span>
+            </button>
+          </div>
+          <div class="hex-ans-wrap">
+            <button id="ans-btn-3" class="hex-ans" onclick="handleAnswerClick(3)">
+              <span class="ans-diamond">◆</span>
+              <span class="ans-letter">D:</span>
+              <span id="ans-txt-3" class="ans-text">...</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT LADDER: 20 GRADES -->
+      <aside class="ladder-sidebar">
+        <div class="ladder-header">🏆 SCALA DEI 20 GRADI</div>
+        <div id="ladder-list" class="ladder-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== MODAL: END OF GAME ==================== -->
+  <div id="modal-endgame" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div style="margin-bottom: 12px;">
+        <span class="white-brand-badge sm">
+          <span class="brand-item"><span class="brand-emblem-t">T</span><span class="brand-word-transcom">TRANSCOM</span></span>
+          <span class="brand-divider"></span>
+          <span class="brand-item"><span class="brand-emblem-p">P</span><span class="brand-word-paypal">PayPal</span></span>
+        </span>
+      </div>
+      <div id="end-emoji" style="font-size: 3.1rem; margin-bottom: 4px;">🎯</div>
+      <h2 id="end-title" class="tv-gold-title" style="font-size: 1.7rem;">SCALATA TERMINATA</h2>
+      <p id="end-subtitle" style="color: #cbd5e1; font-size: 0.92rem; margin-top: 6px;"></p>
+
+      <div class="end-stats-grid">
+        <div class="stat-tile">
+          <div class="stat-tile-lbl">Livello</div>
+          <div id="end-stat-lvl" class="stat-tile-val">0 / 20</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-lbl">Grado</div>
+          <div id="end-stat-grade" class="stat-tile-val" style="color: #F6C445;">Nessuno</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-lbl">Aiuti 50:50</div>
+          <div id="end-stat-ll" class="stat-tile-val">3 / 3</div>
+        </div>
+      </div>
+
+      <div id="end-review-box" class="end-review-box hidden">
+        <div style="font-weight: 900; color: #86efac; font-size: 0.76rem; text-transform: uppercase; margin-bottom: 4px;">
+          💡 Risposta Corretta da Ricordare
+        </div>
+        <div id="end-review-q" style="color: #e2e8f0; margin-bottom: 4px;"></div>
+        <div id="end-review-a" style="color: #4ade80; font-weight: 900;"></div>
+      </div>
+
+      <div class="end-actions-3">
+        <button class="btn-gold" style="padding: 12px 10px; font-size: 0.85rem;" onclick="playAgainSamePlayer()">🔄 GIOCA ANCORA</button>
+        <button class="btn-studio" style="padding: 12px 10px; font-size: 0.85rem;" onclick="openLeaderboardModal()">🏆 CLASSIFICA</button>
+        <button class="btn-studio" style="padding: 12px 10px; font-size: 0.85rem; border-color: #f87171; color: #fecaca;" onclick="closeGameToHome()">🚪 CHIUDI GIOCO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEADERBOARD ==================== -->
+  <div id="modal-leaderboard" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px;">
+        <div>
+          <h2 class="tv-gold-title" style="font-size: 1.45rem;">🏆 CLASSIFICA LIVE — MAESTRI DELLA CHIAMATA</h2>
+          <p id="cloud-sync-badge" style="font-size: 0.75rem; color: #94a3b8; margin-top: 2px;">Modalità locale attiva (collega Google Sheets in Area Riservata per sincronizzare tutto il team)</p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-sync-cloud" class="btn-studio" style="padding: 7px 14px; font-size: 0.78rem;" onclick="syncCloudLeaderboard(true)">☁️ Aggiorna Team</button>
+          <button class="btn-studio" style="padding: 7px 14px;" onclick="closeModal('modal-leaderboard')">✕ Chiudi</button>
+        </div>
+      </div>
+      <div style="max-height: 64vh; overflow-y: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Concorrente</th>
+              <th>Miglior Livello</th>
+              <th>Grado Mass.</th>
+              <th>Miglior Tempo</th>
+              <th>Partite Giocate</th>
+              <th>Esito Ultima</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADMIN PIN & DASHBOARD ==================== -->
+  <div id="modal-admin-pin" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 400px;">
+      <h3 class="tv-gold-title" style="font-size: 1.3rem; margin-bottom: 8px;">🔒 AREA RISERVATA COACHING</h3>
+      <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 14px;">Inserisci il PIN amministratore (0000) per accedere alle statistiche e ai file Excel/CSV.</p>
+      <input id="admin-pin-input" class="studio-input" type="password" placeholder="PIN (0000)" style="text-align: center; letter-spacing: 6px; margin-bottom: 12px;" />
+      <div id="admin-pin-err" class="welcome-error hidden">PIN non valido.</div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn-studio" style="flex: 1; padding: 11px;" onclick="closeModal('modal-admin-pin')">Annulla</button>
+        <button class="btn-gold" style="flex: 1; padding: 11px;" onclick="verifyAdminPin()">Accedi</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-admin-dash" class="modal-backdrop hidden">
+    <div class="modal-box wide">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <div>
+          <h2 class="tv-gold-title" style="font-size: 1.35rem;">📊 ANALISI COACHING & REPORT EXCEL / GOOGLE SHEETS</h2>
+          <p style="font-size: 0.78rem; color: #94a3b8;">Monitoraggio tentativi per operatore, domande più sbagliate e percentuali di errore</p>
+        </div>
+        <button class="btn-studio" style="padding: 7px 14px;" onclick="closeModal('modal-admin-dash')">✕ Chiudi</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="switchAdminTab('operators', this)">👥 Statistiche Operatori</button>
+        <button class="tab-btn" onclick="switchAdminTab('phases', this)">📈 Analisi per Fase Call Flow</button>
+        <button class="tab-btn" onclick="switchAdminTab('questions', this)">❓ % Errore per Domanda</button>
+        <button class="tab-btn" onclick="switchAdminTab('editor', this)">✏️ Editor Domande</button>
+        <button class="tab-btn" onclick="switchAdminTab('logs', this)">📋 Registro Risposte</button>
+        <button class="tab-btn" onclick="switchAdminTab('export', this)">📥 Scarica Excel / Google Sheets</button>
+      </div>
+
+      <div id="admin-tab-operators" style="max-height: 56vh; overflow-y: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Operatore</th>
+              <th>Partite Giocate</th>
+              <th>Livello Max</th>
+              <th>Grado Max</th>
+              <th>Miglior Tempo</th>
+              <th>Risposte Esatte</th>
+              <th>Errori / Scadute</th>
+              <th>% Precisione</th>
+            </tr>
+          </thead>
+          <tbody id="admin-operators-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tab-phases" class="hidden" style="max-height: 56vh; overflow-y: auto;">
+        <div id="admin-phases-cards" class="phase-cards-grid"></div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fase Universal Call Flow</th>
+              <th>Risposte Totali</th>
+              <th>Esatte</th>
+              <th>Errori / Scadute</th>
+              <th>% Precisione Team</th>
+            </tr>
+          </thead>
+          <tbody id="admin-phases-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tab-questions" class="hidden" style="max-height: 56vh; overflow-y: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Livello / Var.</th>
+              <th>Domanda</th>
+              <th>Tot. Risposte</th>
+              <th>Errori</th>
+              <th>% Errore</th>
+            </tr>
+          </thead>
+          <tbody id="admin-questions-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tab-editor" class="hidden" style="max-height: 56vh; overflow-y: auto; padding: 4px 2px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr 120px; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label class="studio-label" for="ed-level-sel">Livello (1 – 20)</label>
+            <select id="ed-level-sel" class="studio-input" style="padding: 9px 10px;" onchange="loadQuestionIntoEditor()"></select>
+          </div>
+          <div>
+            <label class="studio-label" for="ed-variant-sel">Variante (V1 – V5)</label>
+            <select id="ed-variant-sel" class="studio-input" style="padding: 9px 10px;" onchange="loadQuestionIntoEditor()">
+              <option value="0">Variante V1</option>
+              <option value="1">Variante V2</option>
+              <option value="2">Variante V3</option>
+              <option value="3">Variante V4</option>
+              <option value="4">Variante V5</option>
+            </select>
+          </div>
+          <div>
+            <label class="studio-label" for="ed-timer">Timer (sec)</label>
+            <input id="ed-timer" class="studio-input" type="number" min="5" max="120" style="padding: 9px 10px;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="studio-label" for="ed-tema">Tema / Fase Call Flow</label>
+          <input id="ed-tema" class="studio-input" type="text" style="padding: 9px 12px;" />
+        </div>
+
+        <div style="margin-bottom: 10px;">
+          <label class="studio-label" for="ed-question">Testo della Domanda</label>
+          <textarea id="ed-question" class="studio-input" rows="2" style="padding: 9px 12px; resize: vertical;"></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
+          <div>
+            <label class="studio-label" for="ed-opt-a">Opzione A</label>
+            <input id="ed-opt-a" class="studio-input" type="text" style="padding: 9px 12px;" />
+          </div>
+          <div>
+            <label class="studio-label" for="ed-opt-b">Opzione B</label>
+            <input id="ed-opt-b" class="studio-input" type="text" style="padding: 9px 12px;" />
+          </div>
+          <div>
+            <label class="studio-label" for="ed-opt-c">Opzione C</label>
+            <input id="ed-opt-c" class="studio-input" type="text" style="padding: 9px 12px;" />
+          </div>
+          <div>
+            <label class="studio-label" for="ed-opt-d">Opzione D</label>
+            <input id="ed-opt-d" class="studio-input" type="text" style="padding: 9px 12px;" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px;">
+          <div style="min-width: 210px;">
+            <label class="studio-label" for="ed-correct">Risposta Corretta</label>
+            <select id="ed-correct" class="studio-input" style="padding: 9px 12px;">
+              <option value="A">Opzione A</option>
+              <option value="B">Opzione B</option>
+              <option value="C">Opzione C</option>
+              <option value="D">Opzione D</option>
+            </select>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button class="btn-studio" style="padding: 10px 14px; font-size: 0.78rem; border-color: #f87171; color: #fecaca;" onclick="resetQuestionsDatabase()">
+              ↺ Ripristina Originali
+            </button>
+            <button class="btn-studio" style="padding: 10px 14px; font-size: 0.78rem;" onclick="exportQuestionsJSON()">
+              💾 Esporta JSON Domande
+            </button>
+            <button class="btn-studio" style="padding: 10px 14px; font-size: 0.78rem; border-color: #38bdf8; color: #bae6fd;" onclick="exportUpdatedGameHTML()">
+              📦 Scarica Gioco Aggiornato (.html)
+            </button>
+            <button class="btn-gold" style="padding: 10px 18px; font-size: 0.82rem;" onclick="saveEditedQuestion()">
+              ✅ SALVA MODIFICA DOMANDA
+            </button>
+          </div>
+        </div>
+        <p id="ed-feedback-msg" style="font-size: 0.8rem; color: #4ade80; font-weight: 700; margin-top: 8px;"></p>
+      </div>
+
+      <div id="admin-tab-logs" class="hidden" style="max-height: 56vh; overflow-y: auto;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Data/Ora</th>
+              <th>Operatore</th>
+              <th>Lv.</th>
+              <th>Domanda</th>
+              <th>Scelta</th>
+              <th>Esito</th>
+            </tr>
+          </thead>
+          <tbody id="admin-logs-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="admin-tab-export" class="hidden" style="padding: 8px 0;">
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px;">
+          <button class="btn-gold" style="padding: 14px; font-size: 0.82rem;" onclick="downloadCSV('operators')">
+            📥 SCARICA CSV OPERATORI (Tentativi & Precisione)
+          </button>
+          <button class="btn-gold" style="padding: 14px; font-size: 0.82rem;" onclick="downloadCSV('phases')">
+            📥 SCARICA CSV FASI CALL FLOW (% Team per Fase)
+          </button>
+          <button class="btn-gold" style="padding: 14px; font-size: 0.82rem;" onclick="downloadCSV('questions')">
+            📥 SCARICA CSV DOMANDE (% Errori)
+          </button>
+          <button class="btn-gold" style="padding: 14px; font-size: 0.82rem;" onclick="downloadCSV('logs')">
+            📥 SCARICA CSV REGISTRO COMPLETO
+          </button>
+        </div>
+
+        <div style="background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 14px; padding: 14px;">
+          <label class="studio-label">URL Webhook Google Apps Script (Invio & Sincronizzazione Classifica Condivisa del Team)</label>
+          <div style="display: flex; gap: 8px; margin-top: 6px;">
+            <input id="webhook-url-input" class="studio-input" type="text" placeholder="https://script.google.com/macros/s/.../exec" />
+            <button class="btn-studio" style="padding: 0 18px; white-space: nowrap;" onclick="saveWebhookUrl()">Salva & Sincronizza</button>
+          </div>
+          <p id="webhook-status-msg" style="font-size: 0.78rem; color: #86efac; margin-top: 6px;"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. SCALA DEI 20 GRADI & FASI CALL FLOW
+       ========================================================================= */
+    const GRADES = [
+      { level: 1,  title: "Debuttante",      milestone: false },
+      { level: 2,  title: "Apprendista",     milestone: false },
+      { level: 3,  title: "Praticante",      milestone: false },
+      { level: 4,  title: "Operatore",       milestone: false },
+      { level: 5,  title: "Agente Base",     milestone: true  },
+      { level: 6,  title: "Consulente",      milestone: false },
+      { level: 7,  title: "Assistente",      milestone: false },
+      { level: 8,  title: "Referente",       milestone: false },
+      { level: 9,  title: "Specialista",     milestone: false },
+      { level: 10, title: "Esperto",         milestone: true  },
+      { level: 11, title: "Veterano",        milestone: false },
+      { level: 12, title: "Guida",           milestone: false },
+      { level: 13, title: "Mentore",         milestone: false },
+      { level: 14, title: "Stratega",        milestone: false },
+      { level: 15, title: "Maestro",         milestone: true  },
+      { level: 16, title: "Gran Maestro",    milestone: false },
+      { level: 17, title: "Campione",        milestone: false },
+      { level: 18, title: "Fuoriclasse",     milestone: false },
+      { level: 19, title: "Imperatore",      milestone: false },
+      { level: 20, title: "RE",              milestone: true  }
+    ];
+
+    /* =========================================================================
+       2. DATABASE COMPLETO: 20 LIVELLI x 5 VARIANTI (100 DOMANDE) — TIMER +5s
+       ========================================================================= */
+    const QUESTIONS_DB = {
+      1: [
+        { v:"V1", t:15, tema:"Ordine delle 4 fasi (Universal Call Flow)", q:"Qual è l'ordine giusto delle 4 fasi della chiamata?", a:"Partire alla grande (Start Strong) → Soluzioni brillanti (Smart Solutions) → Cosa accade? (What's Happening?) → Chiusura intelligente (Clever Close)", b:"Cosa accade? (What's Happening?) → Partire alla grande (Start Strong) → Soluzioni brillanti (Smart Solutions) → Chiusura intelligente (Clever Close)", c:"Partire alla grande (Start Strong) → Cosa accade? (What's Happening?) → Chiusura intelligente (Clever Close) → Soluzioni brillanti (Smart Solutions)", d:"Partire alla grande (Start Strong) → Cosa accade? (What's Happening?) → Soluzioni brillanti (Smart Solutions) → Chiusura intelligente (Clever Close)", ok:"D" },
+        { v:"V2", t:15, tema:"Ordine delle 4 fasi (Universal Call Flow)", q:"Quale fase viene subito dopo 'Partire alla grande (Start Strong)'?", a:"Soluzioni brillanti (Smart Solutions)", b:"Cosa accade? (What's Happening?)", c:"Chiusura intelligente (Clever Close)", d:"Cliente difficile (Challenging Customer)", ok:"B" },
+        { v:"V3", t:15, tema:"Ordine delle 4 fasi (Universal Call Flow)", q:"Qual è la prima fase della chiamata?", a:"Soluzioni brillanti (Smart Solutions)", b:"Chiusura intelligente (Clever Close)", c:"Partire alla grande (Start Strong)", d:"Cosa accade? (What's Happening?)", ok:"C" },
+        { v:"V4", t:15, tema:"Ordine delle 4 fasi (Universal Call Flow)", q:"Qual è l'ultima fase della chiamata?", a:"Chiusura intelligente (Clever Close)", b:"Partire alla grande (Start Strong)", c:"Soluzioni brillanti (Smart Solutions)", d:"Cosa accade? (What's Happening?)", ok:"A" },
+        { v:"V5", t:15, tema:"Ordine delle 4 fasi (Universal Call Flow)", q:"Qual è la terza fase della chiamata?", a:"Soluzioni brillanti (Smart Solutions)", b:"Cosa accade? (What's Happening?)", c:"Chiusura intelligente (Clever Close)", d:"Partire alla grande (Start Strong)", ok:"A" }
+      ],
+      2: [
+        { v:"V1", t:15, tema:"I 4 Pilastri di PayPal (PayPal Pillars)", q:"Quali sono i 4 pilastri di PayPal?", a:"Semplicità, Ascolto, Rispetto, Protezione", b:"Velocità, Controllo, Fiducia, Soluzione", c:"Sicurezza, Empatia, Velocità, Chiarezza", d:"Sicurezza, Semplicità, Velocità, Protezione", ok:"D" },
+        { v:"V2", t:15, tema:"I 4 Pilastri di PayPal (PayPal Pillars)", q:"Quale di questi NON è un pilastro di PayPal?", a:"Sicurezza", b:"Velocità", c:"Empatia", d:"Protezione", ok:"C" },
+        { v:"V3", t:15, tema:"I 4 Pilastri di PayPal (PayPal Pillars)", q:"Quale pilastro dice che i dati non sono mai condivisi?", a:"Sicurezza", b:"Protezione", c:"Velocità", d:"Semplicità", ok:"A" },
+        { v:"V4", t:15, tema:"I 4 Pilastri di PayPal (PayPal Pillars)", q:"Quale pilastro permette di pagare con un clic?", a:"Protezione", b:"Semplicità", c:"Velocità", d:"Sicurezza", ok:"B" },
+        { v:"V5", t:15, tema:"I 4 Pilastri di PayPal (PayPal Pillars)", q:"Quale pilastro protegge gli acquisti idonei del cliente?", a:"Sicurezza", b:"Protezione", c:"Semplicità", d:"Velocità", ok:"B" }
+      ],
+      3: [
+        { v:"V1", t:15, tema:"Partire alla grande (Start Strong / Welcome)", q:"Come devi salutare il cliente all'inizio della chiamata?", a:"Con tono lento e distaccato", b:"Con tono serio e formale", c:"Con tono veloce e neutro", d:"Con tono assertivo, sicuro e positivo", ok:"D" },
+        { v:"V2", t:15, tema:"Partire alla grande (Start Strong / Welcome)", q:"Qual è lo scopo principale di 'Partire alla grande (Start Strong)'?", a:"Fare domande aperte per capire il problema", b:"Mettere il cliente a suo agio e guidare la chiamata", c:"Spiegare la soluzione in modo semplice e chiaro", d:"Riepilogare le azioni fatte durante la chiamata", ok:"B" },
+        { v:"V3", t:15, tema:"Partire alla grande (Start Strong / Welcome)", q:"Come devi adattare il tuo tono di voce all'inizio?", a:"Mantieni sempre lo stesso tono neutro per tutti i clienti", b:"Usi subito un tono lento anche se il cliente ha fretta", c:"Lo adatti al cliente e resti sicuro fino alla fine", d:"Usi un tono distaccato per mostrare professionalità", ok:"C" },
+        { v:"V4", t:15, tema:"Partire alla grande (Start Strong / Welcome)", q:"Cosa conta di più nel saluto iniziale al cliente?", a:"Come dici le cose (il tono)", b:"La velocità con cui fai le domande", c:"La quantità di dettagli che fornisci", d:"Il riepilogo dei problemi passati", ok:"A" },
+        { v:"V5", t:15, tema:"Partire alla grande (Start Strong / Welcome)", q:"Quale frase è giusta per iniziare la chiamata in 'Partire alla grande (Start Strong)'?", a:"\"C'è qualcos'altro di cui voleva parlare oggi?\"", b:"\"Mi dica subito qual è il suo problema così facciamo presto.\"", c:"\"Buongiorno, grazie per aver chiamato PayPal. Sono..., come posso aiutarla?\"", d:"\"Prima di parlare, mi serve il suo indirizzo email.\"", ok:"C" }
+      ],
+      4: [
+        { v:"V1", t:15, tema:"Cosa accade? (What's Happening? / Discover)", q:"Qual è lo scopo della fase 'Cosa accade? (What's Happening?)'?", a:"Riepilogare le azioni fatte e ringraziare il cliente", b:"Capire davvero perché il cliente chiama e raccogliere i dettagli", c:"Rassicurare il cliente e dare subito la soluzione", d:"Chiedere i dati per convalidare l'identità del cliente", ok:"B" },
+        { v:"V2", t:15, tema:"Cosa accade? (What's Happening? / Discover)", q:"Quali domande usi nella fase 'Cosa accade? (What's Happening?)'?", a:"Solo domande aperte per far parlare il cliente", b:"Domande di conferma finale sul problema risolto", c:"Domande aperte e domande chiuse insieme", d:"Solo domande chiuse per andare veloce", ok:"C" },
+        { v:"V3", t:15, tema:"Cosa accade? (What's Happening? / Discover)", q:"Quando fai una domanda aperta nella fase 'Cosa accade? (What's Happening?)'?", a:"Quando vuoi verificare di aver capito bene (parafrasi)", b:"Quando devi chiudere la chiamata in modo deciso", c:"Quando devi chiarire un singolo dettaglio preciso", d:"Quando hai bisogno di più informazioni dal cliente", ok:"D" },
+        { v:"V4", t:15, tema:"Cosa accade? (What's Happening? / Discover)", q:"Quando fai una domanda chiusa nella fase 'Cosa accade? (What's Happening?)'?", a:"Quando vuoi far sfogare il cliente arrabbiato", b:"Quando vuoi scoprire tutta la storia dall'inizio", c:"Quando non hai ancora letto le note del conto", d:"Quando devi chiarire o confermare un dettaglio preciso", ok:"D" },
+        { v:"V5", t:15, tema:"Cosa accade? (What's Happening? / Discover)", q:"Cosa dimostra l'ascolto attivo nella fase 'Cosa accade? (What's Happening?)'?", a:"Che senti davvero ciò che dice il cliente e cogli indizi", b:"Che prendi appunti e prepari già la domanda successiva", c:"Che interrompi subito il cliente per fargli risparmiare tempo", d:"Che presupponi già la risposta per risolverla prima", ok:"A" }
+      ],
+      5: [
+        { v:"V1", t:15, tema:"Soluzioni brillanti (Smart Solutions) e Chiusura intelligente (Clever Close)", q:"Come spieghi la soluzione nella fase 'Soluzioni brillanti (Smart Solutions)'?", a:"Con parole semplici e chiare, senza gergo tecnico", b:"Con tutti i dettagli legali per non dimenticare nulla", c:"Con parole tecniche precise prese dal sistema interno", d:"Con una frase rapida prima di controllare il conto", ok:"A" },
+        { v:"V2", t:15, tema:"Soluzioni brillanti (Smart Solutions) e Chiusura intelligente (Clever Close)", q:"Cosa fai nella fase 'Chiusura intelligente (Clever Close)'?", a:"Chiedi i dati di sicurezza per convalidare il cliente", b:"Dai subito la prima risposta senza verificare il conto", c:"Fai nuove domande aperte per scoprire altri problemi", d:"Riepiloghi le azioni fatte e confermi che è tutto chiaro", ok:"D" },
+        { v:"V3", t:15, tema:"Soluzioni brillanti (Smart Solutions) e Chiusura intelligente (Clever Close)", q:"Cosa devi evitare nella fase 'Soluzioni brillanti (Smart Solutions)'?", a:"Spiegare al cliente i passaggi in modo semplice", b:"Verificare che il cliente abbia capito la risposta", c:"Usare il gergo e i termini interni aziendali", d:"Offrire un'alternativa quando c'è un rifiuto", ok:"C" },
+        { v:"V4", t:15, tema:"Soluzioni brillanti (Smart Solutions) e Chiusura intelligente (Clever Close)", q:"Cosa confermi al cliente nella 'Chiusura intelligente (Clever Close)'?", a:"Che la sua richiesta di oggi è stata risolta", b:"Che il cliente ha capito le regole del contratto", c:"Che la chiamata inizia ora con la verifica dei dati", d:"Che deve richiamare più tardi per sapere l'esito", ok:"A" },
+        { v:"V5", t:15, tema:"Soluzioni brillanti (Smart Solutions) e Chiusura intelligente (Clever Close)", q:"Cosa significa avere il 'Controllo delle chiamate (Call Control)'?", a:"Seguire sempre lo stesso copione senza ascoltare il tono", b:"Guidare con cortesia il cliente fino alla soluzione finale", c:"Parlare più del cliente per chiudere la chiamata in fretta", d:"Risolvere il problema senza coinvolgere mai il cliente", ok:"B" }
+      ],
+      6: [
+        { v:"V1", t:20, tema:"Convalida dell'identità vs Racconto del cliente", q:"Il cliente non è convalidato ma inizia subito a spiegare il problema: cosa fai?", a:"Lo fermi con molta gentilezza per chiedere prima i dati di convalida", b:"Lo ascolti fino alla fine e passi subito a cercare la soluzione", c:"Lo ascolti fino alla fine e poi chiedi i dati di convalida", d:"Gli chiedi i dati di convalida mentre sta ancora parlando", ok:"C" },
+        { v:"V2", t:20, tema:"Convalida dell'identità vs Racconto del cliente", q:"Perché NON fermi subito il cliente non convalidato mentre racconta il problema?", a:"Perché così raccogli già tutti i dettagli per la soluzione", b:"Per non farlo sentire ignorato o interrotto", c:"Perché la convalida si può fare anche durante la soluzione", d:"Per evitare di dover fare altre domande dopo", ok:"B" },
+        { v:"V3", t:20, tema:"Convalida dell'identità vs Racconto del cliente", q:"Quando chiedi i dati di convalida a un cliente che ha già raccontato il problema?", a:"Appena finisce di parlare, prima di iniziare l'analisi", b:"Dopo aver verificato nel sistema che il problema esiste", c:"Prima che finisca di parlare, appena fa una breve pausa", d:"Subito dopo avergli dato la prima risposta possibile", ok:"A" },
+        { v:"V4", t:20, tema:"Convalida dell'identità vs Racconto del cliente", q:"Cosa dici dopo che il cliente non convalidato ha parlato?", a:"\"Mi scusi, può ripetere tutto dopo la verifica del conto?\"", b:"\"Grazie; prima di aiutarla però devo fare la sicurezza.\"", c:"\"Capisco; controlliamo subito cosa è successo al pagamento.\"", d:"\"Capisco; per verificare il conto mi dice la sua email?\"", ok:"D" },
+        { v:"V5", t:20, tema:"Convalida dell'identità vs Racconto del cliente", q:"In quale fase del flusso si gestisce la convalida del cliente?", a:"Soluzioni brillanti (Smart Solutions / Deliver)", b:"Partire alla grande (Start Strong / Welcome)", c:"Cosa accade? (What's Happening? / Discover)", d:"Tra 'Partire alla grande' e 'Cosa accade?', come fase separata", ok:"B" }
+      ],
+      7: [
+        { v:"V1", t:20, tema:"Chiamata trasferita da un collega (Transferred Call)", q:"Il cliente arriva trasferito da un collega: cosa fai subito dopo il saluto?", a:"Passi subito alla fase 'Soluzioni brillanti (Smart Solutions)'", b:"Gli dici ciò che vedi già nelle note e chiedi conferma", c:"Gli fai una domanda aperta per fargli spiegare tutto il problema", d:"Lo convalidi di nuovo da zero prima di leggere le note del collega", ok:"B" },
+        { v:"V2", t:20, tema:"Chiamata trasferita da un collega (Transferred Call)", q:"Cosa frustra di più un cliente trasferito da un altro collega?", a:"Sentire l'agente che rilegge brevemente le note del collega", b:"Ricevere una domanda chiusa per confermare un dettaglio", c:"Sentire che l'agente ha già letto le informazioni del conto", d:"Dover raccontare di nuovo tutto il problema dall'inizio", ok:"D" },
+        { v:"V3", t:20, tema:"Chiamata trasferita da un collega (Transferred Call)", q:"Come mostri al cliente trasferito che hai letto le note del collega?", a:"Riformuli il problema che vedi nelle note e chiedi se è giusto", b:"Gli dici 'Il collega mi ha spiegato tutto, ora risolvo io' senza dettagli", c:"Gli chiedi qual è il motivo della chiamata per avere conferma", d:"Fai domande chiuse su tutti i dati personali del conto", ok:"A" },
+        { v:"V4", t:20, tema:"Chiamata trasferita da un collega (Transferred Call)", q:"Quale frase è giusta per un cliente trasferito da un collega?", a:"\"Ho letto le note del collega; c'è qualcos'altro che devo sapere?\"", b:"\"Mi racconti pure tutto dall'inizio così sono sicuro di capire.\"", c:"\"Vedo dalle note che chiama per..., è corretto?\"", d:"\"Prima di leggere le note, mi ripete il motivo della chiamata?\"", ok:"C" },
+        { v:"V5", t:20, tema:"Chiamata trasferita da un collega (Transferred Call)", q:"Il cliente trasferito è già convalidato dal collega: cosa fai?", a:"Rifai comunque tutta la convalida in 'Partire alla grande (Start Strong)'", b:"Salti 'Cosa accade?' e vai alle 'Soluzioni brillanti'", c:"Riconosci ciò che sai già e passi a 'Cosa accade? (What's Happening?)'", d:"Chiedi al cliente di confermare di nuovo email e data di nascita", ok:"C" }
+      ],
+      8: [
+        { v:"V1", t:20, tema:"Verifica della comprensione e ascolto attivo (Paraphrasing)", q:"Come verifichi di aver capito bene il problema del cliente in 'Cosa accade? (What's Happening?)'?", a:"Fai subito una domanda aperta su un altro dettaglio del conto", b:"Usi cenni verbali come 'sì', 'ok' e 'capisco' mentre parla", c:"Passi direttamente alla fase 'Soluzioni brillanti (Smart Solutions)'", d:"Parafrasi ciò che ha detto e chiedi conferma", ok:"D" },
+        { v:"V2", t:20, tema:"Verifica della comprensione e ascolto attivo (Paraphrasing)", q:"Quale frase usi per verificare di aver capito bene il cliente?", a:"\"Vediamo se ho capito bene... È corretto?\"", b:"\"Sì, certo, ho già visto questo problema molte volte.\"", c:"\"Mi può ripetere tutto un'altra volta per sicurezza?\"", d:"\"Capisco perfettamente, ora le spiego cosa fare.\"", ok:"A" },
+        { v:"V3", t:20, tema:"Verifica della comprensione e ascolto attivo (Paraphrasing)", q:"Cosa indica se il cliente ripete più volte lo stesso problema?", a:"Che non ha capito le regole del conto PayPal", b:"Che non si sente ancora capito e ascoltato davvero", c:"Che ha bisogno di più tempo per ricordare i dati", d:"Che vuole solo sfogarsi prima di ascoltare la soluzione", ok:"B" },
+        { v:"V4", t:20, tema:"Verifica della comprensione e ascolto attivo (Paraphrasing)", q:"A cosa servono i cenni verbali come 'sì', 'mmhhm', 'ok'?", a:"A confermare al cliente che hai già capito tutta la soluzione", b:"A fermare con gentilezza il cliente quando parla troppo", c:"A mostrare che ascolti con attenzione mentre il cliente parla", d:"A chiudere la fase 'Cosa accade? (What's Happening?)'", ok:"C" },
+        { v:"V5", t:20, tema:"Verifica della comprensione e ascolto attivo (Paraphrasing)", q:"Cosa devi evitare nella fase 'Cosa accade? (What's Happening?)'?", a:"Riconoscere le emozioni e il tono di voce del cliente", b:"Fare domande chiuse per chiarire un dettaglio preciso", c:"Parafrasare con parole tue quello che ha detto il cliente", d:"Presupporre di conoscere già la risposta prima di ascoltare", ok:"D" }
+      ],
+      9: [
+        { v:"V1", t:20, tema:"Gestione delle cattive notizie (Delivering Bad News)", q:"Quando devi dare una cattiva notizia al cliente, come agisci?", a:"La dai con empatia e proponi subito le opzioni possibili", b:"Spieghi prima tutte le regole legali e poi comunichi il rifiuto", c:"Aspetti che il cliente si calmi e gli dai speranza per il futuro", d:"La dai con empatia alla fine della chiamata prima di salutare", ok:"A" },
+        { v:"V2", t:20, tema:"Gestione delle cattive notizie (Delivering Bad News)", q:"In quale fase comunichi una cattiva notizia al cliente?", a:"Partire alla grande (Start Strong / Welcome)", b:"Cosa accade? (What's Happening? / Discover)", c:"Chiusura intelligente (Clever Close / Done)", d:"Soluzioni brillanti (Smart Solutions / Deliver)", ok:"D" },
+        { v:"V3", t:20, tema:"Gestione delle cattive notizie (Delivering Bad News)", q:"Subito dopo aver dato una cattiva notizia, su cosa ti concentri?", a:"Su ciò che il cliente può ancora fare e sulle alternative", b:"Sulle domande aperte per capire meglio l'errore del cliente", c:"Sul riepilogo veloce della chiamata per chiudere subito", d:"Sul motivo legale per cui il sistema ha bloccato l'operazione", ok:"A" },
+        { v:"V4", t:20, tema:"Gestione delle cattive notizie (Delivering Bad News)", q:"Cosa devi evitare quando comunichi un rifiuto al cliente?", a:"Proporre un'alternativa disponibile sul conto", b:"Mostrare empatia per la sua delusione", c:"Dare false speranze su un cambiamento futuro", d:"Spiegare in modo semplice perché è successo", ok:"C" },
+        { v:"V5", t:20, tema:"Gestione delle cattive notizie (Delivering Bad News)", q:"Quale frase è giusta per dare una cattiva notizia al cliente?", a:"\"Mi spiace, le regole del contratto non lo permettono.\"", b:"\"Capisco la delusione; questa opzione non c'è, ma può fare...\"", c:"\"Questa opzione non c'è ora, ma forse domani cambierà.\"", d:"\"Capisco la delusione; purtroppo non si può fare nulla.\"", ok:"B" }
+      ],
+      10: [
+        { v:"V1", t:20, tema:"Intervenire se il cliente va fuori tema (Step In)", q:"Il cliente parla di cose non utili al caso in 'Cosa accade? (What's Happening?)': cosa fai?", a:"Lo interrompi subito con una domanda chiusa sui dati del conto", b:"Intervieni con empatia per riportare la chiamata sul tema", c:"Passi direttamente alla fase 'Soluzioni brillanti (Smart Solutions)'", d:"Lo lasci parlare fino a quando finisce da solo tutto il racconto", ok:"B" },
+        { v:"V2", t:20, tema:"Intervenire se il cliente va fuori tema (Step In)", q:"Quale frase usi per interrompere con gentilezza un cliente fuori tema?", a:"\"Prima di continuare, verifichiamo i dati del suo conto PayPal.\"", b:"\"Mi può dire in breve qual è esattamente il problema principale?\"", c:"\"Mi scusi se la interrompo, vorrei aiutarla subito sul problema di...\"", d:"\"Capisco tutto, ma ora torniamo al motivo della sua chiamata.\"", ok:"C" },
+        { v:"V3", t:20, tema:"Intervenire se il cliente va fuori tema (Step In)", q:"Perché intervieni con empatia quando il cliente divaga nella chiamata?", a:"Per evitare di dover parafrasare quello che ha detto", b:"Per far avanzare la chiamata senza farlo sentire ignorato", c:"Per ridurre la durata della chiamata sotto i due minuti", d:"Per passare subito alla 'Chiusura intelligente (Clever Close)'", ok:"B" },
+        { v:"V4", t:20, tema:"Intervenire se il cliente va fuori tema (Step In)", q:"Cosa fai subito dopo aver interrotto con empatia il cliente fuori tema?", a:"Fai una domanda mirata per raccogliere solo i dettagli utili", b:"Riepiloghi tutta la storia che ti ha appena raccontato", c:"Chiedi al cliente se ha altre domande sul suo conto", d:"Dai subito la soluzione principale senza fare altre domande", ok:"A" },
+        { v:"V5", t:20, tema:"Intervenire se il cliente va fuori tema (Step In)", q:"In quale fase riporti il cliente sul tema quando parla d'altro?", a:"Soluzioni brillanti (Smart Solutions / Deliver)", b:"Chiusura intelligente (Clever Close / Done)", c:"Partire alla grande (Start Strong / Welcome)", d:"Cosa accade? (What's Happening? / Discover)", ok:"D" }
+      ],
+      11: [
+        { v:"V1", t:25, tema:"Cliente confuso dalla spiegazione (Confused Customer)", q:"Il cliente fatica a capire la tua spiegazione in 'Soluzioni brillanti (Smart Solutions)': cosa fai?", a:"Ripeti con calma la stessa spiegazione parole per parola", b:"Continui a spiegare al telefono finché non dice di aver capito", c:"Passi subito alla fase 'Chiusura intelligente (Clever Close)'", d:"Cambi modo di spiegare o invii i passaggi scritti via email", ok:"D" },
+        { v:"V2", t:25, tema:"Cliente confuso dalla spiegazione (Confused Customer)", q:"Cosa devi evitare quando il cliente non capisce la soluzione?", a:"Usare un esempio semplice per spiegare i passaggi", b:"Continuare a ripetere sempre la stessa identica spiegazione", c:"Chiedere al cliente quale punto non gli è chiaro", d:"Offrire di inviare un'email con le istruzioni scritte", ok:"B" },
+        { v:"V3", t:25, tema:"Cliente confuso dalla spiegazione (Confused Customer)", q:"Quale frase aiuta un cliente confuso da troppe informazioni?", a:"\"Sono tante informazioni: preferisce che gliele invii via email?\"", b:"\"Sono tante informazioni: gliele ripeto subito un'altra volta.\"", c:"\"Trova tutto spiegato bene nella sezione aiuto del sito.\"", d:"\"Le leggo tutti i passaggi uno per uno così li scrive adesso.\"", ok:"A" },
+        { v:"V4", t:25, tema:"Cliente confuso dalla spiegazione (Confused Customer)", q:"Oltre a inviare un'email, come puoi spiegare meglio i passaggi?", a:"Parlando più lentamente ma con le stesse parole tecniche", b:"Leggendo i punti principali delle regole del conto", c:"Usando esempi o paragoni semplici della vita di tutti i giorni", d:"Usando i nomi esatti dei menu e delle funzioni del sistema", ok:"C" },
+        { v:"V5", t:25, tema:"Cliente confuso dalla spiegazione (Confused Customer)", q:"Cosa fai subito dopo aver spiegato i passaggi al cliente?", a:"Chiedi se ha altre domande generali sul conto PayPal", b:"Passi subito a riepilogare i dati di sicurezza del conto", c:"Verifichi con una domanda che abbia davvero capito tutto", d:"Ringrazi il cliente e chiudi subito la chiamata", ok:"C" }
+      ],
+      12: [
+        { v:"V1", t:25, tema:"Cliente che vuole sapere tutto subito (Impatient Customer)", q:"Il cliente chiede subito la risposta prima dei controlli: cosa fai?", a:"Passi direttamente alla fase 'Chiusura intelligente (Clever Close)'", b:"Gli dai subito una risposta veloce e poi controlli il conto", c:"Gli spieghi con gentilezza perché devi prima verificare il conto", d:"Ignori la sua domanda e chiedi subito i dati di sicurezza", ok:"C" },
+        { v:"V2", t:25, tema:"Cliente che vuole sapere tutto subito (Impatient Customer)", q:"Quale frase calma il cliente che vuole subito una soluzione?", a:"\"Le do intanto un'idea generale, poi verifichiamo i dettagli.\"", b:"\"Prima di risponderle devo seguire tutti i passaggi del sistema.\"", c:"\"Mi dica prima quale soluzione pensa sia migliore per lei.\"", d:"\"Capisco la fretta; controllo subito il conto per darle la risposta giusta.\"", ok:"D" },
+        { v:"V3", t:25, tema:"Cliente che vuole sapere tutto subito (Impatient Customer)", q:"Perché non dai subito una risposta prima di controllare il conto?", a:"Perché devi prima fare almeno tre domande aperte al cliente", b:"Perché potresti dare un'informazione sbagliata al cliente", c:"Perché il sistema non permette di parlare prima della verifica", d:"Perché la soluzione va sempre data solo alla fine della chiamata", ok:"B" },
+        { v:"V4", t:25, tema:"Cliente che vuole sapere tutto subito (Impatient Customer)", q:"In quale fase il cliente può chiedere la soluzione troppo presto?", a:"Cosa accade? (What's Happening? / Discover)", b:"Soluzioni brillanti (Smart Solutions / Deliver)", c:"Riepilogo finale (Final Recap)", d:"Chiusura intelligente (Clever Close / Done)", ok:"A" },
+        { v:"V5", t:25, tema:"Cliente che vuole sapere tutto subito (Impatient Customer)", q:"Come mantieni il 'Controllo delle chiamate (Call Control)' se il cliente ha fretta?", a:"Salti la verifica dei dettagli e dai subito l'opzione più rapida", b:"Parli molto più veloce per finire la chiamata in un minuto", c:"Chiedi al cliente di richiamare quando ha più tempo per parlare", d:"Mostri empatia per la fretta e spieghi il passo successivo", ok:"D" }
+      ],
+      13: [
+        { v:"V1", t:25, tema:"Cliente molto arrabbiato o frustrato (Angry / Frustrated Customer)", q:"Il cliente è molto arrabbiato all'inizio della chiamata: cosa fai per prima cosa?", a:"Riconosci subito la sua emozione con empatia e abbassi il tono", b:"Lo lasci parlare in silenzio senza dire nulla finché non si calma", c:"Gli spieghi subito con calma perché il sistema ha bloccato il conto", d:"Gli chiedi subito l'email per aprire il conto e risolvere più in fretta", ok:"A" },
+        { v:"V2", t:25, tema:"Cliente molto arrabbiato o frustrato (Angry / Frustrated Customer)", q:"Quale frase calma davvero un cliente frustrato in 'Cosa accade? (What's Happening?)'?", a:"\"Capisco che è arrabbiato, ma ora mi serve solo la data del pagamento.\"", b:"\"Capisco la sua frustrazione; verifichiamo subito insieme per aiutarla.\"", c:"\"Mi dispiace molto; purtroppo queste verifiche succedono spesso.\"", d:"\"Capisco la sua frustrazione; mi dia subito l'email così controllo.\"", ok:"B" },
+        { v:"V3", t:25, tema:"Cliente molto arrabbiato o frustrato (Angry / Frustrated Customer)", q:"Come gestisci il tono di voce con un cliente molto arrabbiato?", a:"Usi un tono molto veloce per dargli subito la risposta che cerca", b:"Usi un tono gentile e molto basso per mostrare sottomissione", c:"Usi un tono neutro, fermo e distaccato per mantenere la distanza", d:"Usi un tono calmo, sicuro ed empatico per abbassare la tensione", ok:"D" },
+        { v:"V4", t:25, tema:"Cliente molto arrabbiato o frustrato (Angry / Frustrated Customer)", q:"Cosa fai subito dopo aver calmato il cliente arrabbiato in 'Cosa accade? (What's Happening?)'?", a:"Fai una domanda aperta per fargli raccontare di nuovo tutta la storia", b:"Ripeti le scuse dell'azienda prima di passare alla fase successiva", c:"Fai una domanda chiusa mirata per verificare i fatti del problema", d:"Dai subito la prima risposta possibile senza verificare tutti i dettagli", ok:"C" },
+        { v:"V5", t:25, tema:"Cliente molto arrabbiato o frustrato (Angry / Frustrated Customer)", q:"Cosa significa essere 'Professionale ma mai robotico' con un cliente difficile?", a:"Adattare tono ed empatia al cliente seguendo sempre le fasi", b:"Parlare in modo spontaneo saltando le domande se il cliente è nervoso", c:"Mantenere lo stesso tono calmo e uguale per ogni tipo di cliente", d:"Seguire con precisione tutte le frasi standard senza sbagliare l'ordine", ok:"A" }
+      ],
+      14: [
+        { v:"V1", t:25, tema:"Cliente che rifiuta la convalida o non ha i dati", q:"Il cliente rifiuta di dare i dati di convalida in 'Partire alla grande (Start Strong)': cosa fai?", a:"Apri comunque il conto e gli dai solo informazioni generali senza numeri", b:"Chiudi subito la chiamata perché senza convalida non puoi parlare", c:"Passi direttamente alla fase 'Cosa accade? (What's Happening?)' senza verifica", d:"Spieghi con calma che serve per proteggere il suo conto e chiedi di nuovo", ok:"D" },
+        { v:"V2", t:25, tema:"Cliente che rifiuta la convalida o non ha i dati", q:"Quale frase convince un cliente che non vuole dare i dati di sicurezza?", a:"\"Lo chiedo solo per proteggere la sua sicurezza; poi controlliamo subito.\"", b:"\"Mi dia almeno il nome e cognome così guardo lo stesso il conto.\"", c:"\"Se non mi dà l'email adesso devo chiudere questa chiamata.\"", d:"\"È una regola obbligatoria del sistema e non posso andare avanti senza.\"", ok:"A" },
+        { v:"V3", t:25, tema:"Cliente che rifiuta la convalida o non ha i dati", q:"Quale pilastro di PayPal usi per spiegare perché chiedi i dati di convalida?", a:"Protezione (Protection)", b:"Velocità (Speed)", c:"Sicurezza (Security)", d:"Semplicità (Simplicity)", ok:"C" },
+        { v:"V4", t:25, tema:"Cliente che rifiuta la convalida o non ha i dati", q:"Il cliente non ricorda un dato di convalida in 'Partire alla grande (Start Strong)': cosa fai?", a:"Passi subito a risolvere il problema e poi fai la convalida alla fine", b:"Resti calmo e gli proponi un altro dato di verifica consentito", c:"Gli suggerisci tu le prime lettere del dato per aiutarlo a ricordare", d:"Gli dici di richiamare quando trova tutti i documenti del conto", ok:"B" },
+        { v:"V5", t:25, tema:"Cliente che rifiuta la convalida o non ha i dati", q:"Cosa puoi fare se il cliente non riesce proprio a convalidare il conto?", a:"Dai comunque i dettagli dell'ultimo pagamento per tranquillizzarlo", b:"Dai solo informazioni generali sul servizio senza aprire il conto", c:"Cambi i dati del conto così la prossima volta riesce a entrare", d:"Passi la chiamata a un collega sperando che lui possa aprire il conto", ok:"B" }
+      ],
+      15: [
+        { v:"V1", t:25, tema:"Gestione dell'attesa e del silenzio (Hold & Dead Air)", q:"Devi controllare il conto per 30 secondi: cosa fai prima di mettere silenzio?", a:"Resti in silenzio e controlli veloce il conto per non fargli perdere tempo", b:"Passi alla fase 'Chiusura intelligente (Clever Close)' per richiamarlo dopo", c:"Avvisi il cliente che controlli il conto e chiedi il permesso per l'attesa", d:"Gli dici di aspettare un attimo mentre apri subito le pagine del sistema", ok:"C" },
+        { v:"V2", t:25, tema:"Gestione dell'attesa e del silenzio (Hold & Dead Air)", q:"Quale frase è giusta prima di mettere il cliente in attesa?", a:"\"Resti pure in linea in silenzio, ci metto davvero pochissimi secondi.\"", b:"\"Aspetti un momento, sto aprendo il sistema per vedere cosa è successo.\"", c:"\"Posso metterla in attesa un minuto mentre verifico questo pagamento?\"", d:"\"La metto subito in attesa così controllo meglio i dettagli del conto.\"", ok:"C" },
+        { v:"V3", t:25, tema:"Gestione dell'attesa e del silenzio (Hold & Dead Air)", q:"Cosa fai quando torni dal cliente dopo una breve attesa?", a:"Chiedi di nuovo il motivo della chiamata per confermare i dettagli", b:"Dai subito la soluzione veloce senza dire nulla sull'attesa", c:"Lo metti di nuovo in attesa se manca ancora un piccolo controllo", d:"Lo ringrazi per aver aspettato e spieghi subito cosa hai trovato", ok:"D" },
+        { v:"V4", t:25, tema:"Gestione dell'attesa e del silenzio (Hold & Dead Air)", q:"Cosa devi evitare quando controlli il conto durante la chiamata?", a:"Ringraziare il cliente quando riprendi la conversazione", b:"Lasciare un lungo silenzio senza spiegare al cliente cosa fai", c:"Chiedere il permesso prima di mettere il cliente in attesa", d:"Aggiornare il cliente se il controllo richiede più tempo", ok:"B" },
+        { v:"V5", t:25, tema:"Gestione dell'attesa e del silenzio (Hold & Dead Air)", q:"Il controllo dura più del previsto: come gestisci l'attesa?", a:"Torni dal cliente per aggiornarlo e chiedi se può aspettare ancora", b:"Passi la chiamata a un collega così il cliente non aspetta più", c:"Chiudi la chiamata e mandi una email appena trovi la risposta", d:"Resti in silenzio fino a quando hai finito tutto il controllo", ok:"A" }
+      ],
+      16: [
+        { v:"V1", t:30, tema:"Psicologia del Cliente e Tecniche Avanzate", q:"Un cliente arrabbiato parla molto veloce in 'Partire alla grande (Start Strong)': come adatti il tuo ritmo?", a:"Parli subito molto lento e calmo per abbassare immediatamente la sua tensione", b:"Mantieni un ritmo medio e costante per trasmettere stabilità e sicurezza", c:"Parli veloce per tutta la chiamata così risolvi il suo problema prima", d:"Parti veloce come lui per sintonizzarti e poi rallenti piano per calmarlo", ok:"D" },
+        { v:"V2", t:30, tema:"Psicologia del Cliente e Tecniche Avanzate", q:"Qual è l'ordine giusto per dare una cattiva notizia in 'Soluzioni brillanti (Smart Solutions)'?", a:"Alternativa possibile prima, realtà definitiva in mezzo ed empatia alla fine", b:"Empatia iniziale prima, spiegazione delle regole in mezzo e chiusura alla fine", c:"Realtà definitiva prima, empatia in mezzo e alternativa possibile alla fine", d:"Empatia iniziale prima, alternativa possibile in mezzo e realtà alla fine", ok:"C" },
+        { v:"V3", t:30, tema:"Psicologia del Cliente e Tecniche Avanzate", q:"Quali parole devi evitare e sostituire quando spieghi un blocco con un 'Cliente difficile (Challenging Customer)'?", a:"Eviti 'limitazione' e 'blocco', e usi 'policy aziendale' o 'sistema'", b:"Eviti 'azioni' e 'controlli', e usi 'norme di sicurezza' o 'contratto'", c:"Eviti 'misure' e 'passaggi', e usi 'regolamento' o 'condizioni d'uso'", d:"Eviti 'policy' e 'accordi legali', e usi 'misure', 'azioni' o 'passaggi'", ok:"D" },
+        { v:"V4", t:30, tema:"Psicologia del Cliente e Tecniche Avanzate", q:"Il cliente divaga da minuti in 'Cosa accade? (What's Happening?)': come intervieni senza farlo sentire ignorato?", a:"Usi un blocco morbido con empatia e lo riporti su un dettaglio utile", b:"Aspetti che finisca tutto il racconto e poi fai una domanda aperta", c:"Lo interrompi con gentilezza chiedendo subito i dati per aprire il conto", d:"Riassumi tutto quello che ha detto finora prima di fare altre domande", ok:"A" },
+        { v:"V5", t:30, tema:"Psicologia del Cliente e Tecniche Avanzate", q:"Quale domanda devi evitare nella fase 'Chiusura intelligente (Clever Close)' dopo aver risolto il caso?", a:"\"Ha bisogno di assistenza anche per questa richiesta in sospeso sul conto?\"", b:"\"C'era qualcos'altro di cui voleva parlare oggi?\"", c:"\"Sono riuscito a risolvere la domanda per cui ha chiamato oggi?\"", d:"\"C'è qualcos'altro che posso chiarire tra gli argomenti di oggi?\"", ok:"B" }
+      ],
+      17: [
+        { v:"V1", t:30, tema:"Aiuto extra, Personalizzazione e Cura del Cliente", q:"Il cliente parla di un problema e nomina veloce un altro piccolo dubbio: cosa fai in 'Cosa accade? (What's Happening?)'?", a:"Cogli questo indizio e rispondi anche al secondo dubbio non chiesto", b:"Risolvi il primo problema e chiudi subito la chiamata con gentilezza", c:"Aspetti che il cliente faccia una domanda chiara sul secondo dubbio", d:"Rispondi solo alla prima domanda per non aprire altri problemi", ok:"A" },
+        { v:"V2", t:30, tema:"Aiuto extra, Personalizzazione e Cura del Cliente", q:"Come personalizzi la chiamata usando i dati che vedi sullo schermo?", a:"Ripeti il nome del cliente all'inizio di ogni tua risposta", b:"Dici subito ciò che vedi sul conto senza chiedere dati che sai già", c:"Chiedi al cliente l'importo dell'ultimo pagamento per fare una verifica", d:"Leggi ad alta voce tutte le vecchie note del conto per fare buona impressione", ok:"B" },
+        { v:"V3", t:30, tema:"Aiuto extra, Personalizzazione e Cura del Cliente", q:"Il cliente deve aggiungere un conto bancario: cosa fai in 'Soluzioni brillanti (Smart Solutions)'?", a:"Fai tu l'azione al posto suo quando puoi, per rendergli tutto facile", b:"Gli spieghi ogni passaggio al telefono anche se puoi farlo tu subito", c:"Gli dici di chiamare prima la sua banca e poi richiamare PayPal", d:"Gli mandi subito un'email con i passaggi così impara a farlo da solo", ok:"A" },
+        { v:"V4", t:30, tema:"Aiuto extra, Personalizzazione e Cura del Cliente", q:"Vedi che il cliente usa PayPal molto spesso (o ha un negozio): cosa dici?", a:"Lo ringrazi solo per la chiamata di oggi con la frase finale normale", b:"Gli mandi subito una guida semplice per chi usa PayPal per la prima volta", c:"Lo ringrazi per la fiducia nel servizio o fai i complimenti per il suo lavoro", d:"Gli spieghi tutte le regole di sicurezza che proteggono i suoi soldi", ok:"C" },
+        { v:"V5", t:30, tema:"Aiuto extra, Personalizzazione e Cura del Cliente", q:"Il problema del cliente è già in mano a un altro ufficio: come dimostri cura e responsabilità?", a:"Gli leggi i giorni scritti nelle regole per non dare false speranze", b:"Passi subito la chiamata all'altro ufficio senza dire altro", c:"Gli spieghi con gentilezza che ora il caso non dipende più da te", d:"Usi la parola 'io' e gli assicuri che seguirai tu il caso fino alla fine", ok:"D" }
+      ],
+      18: [
+        { v:"V1", t:30, tema:"Consigli Utili per il Futuro e Controllo Finale", q:"Quando e come dai un consiglio utile per il futuro al cliente in 'Soluzioni brillanti (Smart Solutions)'?", a:"Passi dal problema di oggi al consiglio in modo naturale senza forzare", b:"Risolvi prima il problema e dai il consiglio dopo il riepilogo in 'Chiusura intelligente'", c:"Dai prima il consiglio utile e poi spieghi la soluzione al problema di oggi", d:"Dai il consiglio subito dopo aver confermato il problema in 'Cosa accade?'", ok:"A" },
+        { v:"V2", t:30, tema:"Consigli Utili per il Futuro e Controllo Finale", q:"Il cliente fatica a seguire molti passaggi in 'Soluzioni brillanti (Smart Solutions)': quale scelta fai?", a:"Risolvi tu il problema al posto suo senza spiegare i passaggi del sito", b:"Fai un esempio semplice della vita reale e poi ripeti tutti i passaggi da capo", c:"Rallenti la voce e spieghi i passaggi uno alla volta chiedendo conferma ogni volta", d:"Ti fermi e offri di inviare i passaggi scritti via email o sul sito", ok:"D" },
+        { v:"V3", t:30, tema:"Consigli Utili per il Futuro e Controllo Finale", q:"Mentre guardi il conto vedi altri dettagli aperti non chiesti dal cliente: cosa fai in 'Chiusura intelligente (Clever Close)'?", a:"Segnali tutti i dettagli aperti che vedi sul conto per fare un controllo completo", b:"Segnali solo i problemi importanti in sospeso e chiedi se vuole aiuto", c:"Chiedi al cliente se ha altri problemi sul conto prima di dirgli ciò che vedi", d:"Risolvi subito i problemi importanti in sospeso senza disturbare il cliente", ok:"B" },
+        { v:"V4", t:30, tema:"Consigli Utili per il Futuro e Controllo Finale", q:"Hai dato una risposta negativa definitiva in 'Soluzioni brillanti (Smart Solutions)': qual è il passo giusto?", a:"Offri di passare la chiamata a un collega per avere una seconda conferma", b:"Riepiloghi ciò che hai detto, mandi un'email se serve e vai alla chiusura", c:"Dai subito un consiglio utile per il futuro e poi chiedi se ha bisogno di altro", d:"Chiedi se ha capito il motivo del rifiuto e resti in linea per altre domande", ok:"B" },
+        { v:"V5", t:30, tema:"Consigli Utili per il Futuro e Controllo Finale", q:"Quale domanda fai alla fine della chiamata in 'Chiusura intelligente (Clever Close)'?", a:"\"Ha altre domande sul funzionamento del suo conto PayPal?\"", b:"\"Vuole che rivediamo insieme tutti i passaggi dall'inizio?\"", c:"\"C'è qualcos'altro che posso chiarire tra gli argomenti di oggi?\"", d:"\"C'era qualcos'altro di cui voleva parlare oggi?\"", ok:"C" }
+      ],
+      19: [
+        { v:"V1", t:30, tema:"Riconoscere i Comportamenti dalle Frasi (Behaviors)", q:"Il teammate dice: \"Sono lieto di poterle essere d'aiuto\" o \"Farò tutto ciò che posso per aiutarla\". Cosa mostra questa frase?", a:"Usa un linguaggio che mostra responsabilità sul caso (Takes Ownership)", b:"Mostra sincera comprensione per le preoccupazioni del cliente (Show Genuine Interest)", c:"Comunica in modo cortese ed amichevole (Handles Professionally)", d:"Dimostra una sincera volontà di aiutare il cliente (Show Genuine Interest)", ok:"D" },
+        { v:"V2", t:30, tema:"Riconoscere i Comportamenti dalle Frasi (Behaviors)", q:"Il teammate dice: \"Mi rendo conto che ciò rappresenta una seccatura per lei\" o \"Mi dispiace per quanto le sta accadendo\". Cosa mostra questa frase?", a:"Dimostra una sincera volontà di aiutare il cliente (Show Genuine Interest)", b:"Fa sentire il cliente importante e apprezzato (Treats me as a Valued Customer)", c:"Mostra sincera comprensione per le preoccupazioni del cliente (Show Genuine Interest)", d:"Comunica in modo cortese ed amichevole (Handles Professionally)", ok:"C" },
+        { v:"V3", t:30, tema:"Riconoscere i Comportamenti dalle Frasi (Behaviors)", q:"Il teammate dice: \"Ecco ciò che posso fare\" o \"Me ne occupo personalmente\". Cosa mostra questa frase?", a:"Dimostra una sincera volontà di aiutare il cliente (Show Genuine Interest)", b:"Esegue delle azioni al posto del cliente (Treats me as a Valued Customer)", c:"Usa un linguaggio che mostra responsabilità verso il cliente (Takes Ownership)", d:"Presenta le informazioni in modo positivo (Handles Professionally)", ok:"C" },
+        { v:"V4", t:30, tema:"Riconoscere i Comportamenti dalle Frasi (Behaviors)", q:"Il teammate dice: \"Ha fatto benissimo a chiamarci per questa email sospetta\" o \"La ringrazio per il tempo che ci ha dedicato\". Cosa mostra questa frase?", a:"Ringrazia il cliente per aver scelto PayPal (Treats me as a Valued Customer)", b:"Fa sentire il cliente importante (Treats me as a Valued Customer)", c:"Mostra sincera comprensione per le preoccupazioni del cliente (Show Genuine Interest)", d:"Comunica in modo cortese ed amichevole (Handles Professionally)", ok:"B" },
+        { v:"V5", t:30, tema:"Riconoscere i Comportamenti dalle Frasi (Behaviors)", q:"Il teammate dice: \"Vedo che lei ha fatto l'accesso dal telefono\" o \"L'ultimo pagamento risulta di 50 euro\". Cosa mostra questa frase?", a:"Personalizza la chiamata (Show Genuine Interest)", b:"Resta impegnato e spiega ciò che sta facendo (Show Genuine Interest)", c:"Comunica in modo chiaro e sicuro (Handles Professionally)", d:"Dimostra di ascoltare attivamente il cliente (Show Genuine Interest)", ok:"A" }
+      ],
+      20: [
+        { v:"V1", t:30, tema:"Distinguere Frasi Simili e Comportamenti (Finale)", q:"Il teammate dice: \"Vedo che usa molto spesso i nostri servizi e la ringrazio per la fiducia\" o \"Teniamo molto al suo lavoro\". Cosa mostra questa frase?", a:"Ringrazia il cliente per aver scelto PayPal (Treats me as a Valued Customer)", b:"Dimostra una sincera volontà di aiutare il cliente (Show Genuine Interest)", c:"Fa sentire il cliente importante per la chiamata di oggi (Treats me as a Valued Customer)", d:"Comunica in modo cortese ed amichevole (Handles Professionally)", ok:"A" },
+        { v:"V2", t:30, tema:"Distinguere Frasi Simili e Comportamenti (Finale)", q:"Il teammate dice: \"Ecco i passaggi che può fare per risolvere...\" invece di dire \"Non possiamo fare nulla\". Cosa mostra questa frase?", a:"Esegue delle azioni al posto del cliente (Treats me as a Valued Customer)", b:"Mostra sincera comprensione per le preoccupazioni del cliente (Show Genuine Interest)", c:"Presenta le informazioni in modo positivo (Handles Professionally)", d:"Comunica in modo chiaro e sicuro senza gerghi (Handles Professionally)", ok:"C" },
+        { v:"V3", t:30, tema:"Distinguere Frasi Simili e Comportamenti (Finale)", q:"Il teammate dice: \"Quindi lei mi sta dicendo che il pagamento è rimasto fermo da ieri, è corretto?\". Cosa mostra questa frase?", a:"Personalizza la chiamata con i dati del conto (Show Genuine Interest)", b:"Comunica in modo chiaro e sicuro (Handles Professionally)", c:"Si assicura che le esigenze siano soddisfatte prima di chiudere (Takes Ownership)", d:"Dimostra di ascoltare attivamente il cliente (Show Genuine Interest)", ok:"D" },
+        { v:"V4", t:30, tema:"Distinguere Frasi Simili e Comportamenti (Finale)", q:"Il teammate dice: \"Ora sto aprendo la scheda del suo pagamento per controllare i dettagli\". Cosa mostra questa frase?", a:"Segue le regole della messa in attesa senza silenzi (Knowledge to Handle Request)", b:"Usa un linguaggio che mostra responsabilità sul caso (Takes Ownership)", c:"Personalizza la chiamata usando i tool (Show Genuine Interest)", d:"Resta impegnato e spiega ciò che sta facendo (Show Genuine Interest)", ok:"D" },
+        { v:"V5", t:30, tema:"Distinguere Frasi Simili e Comportamenti (Finale)", q:"Il teammate dice: \"Le spiego perché deve contattare la sua banca per completare questa verifica\". Cosa mostra questa frase?", a:"Presenta le informazioni in modo positivo evitando parole negative (Handles Professionally)", b:"Gestisce le richieste ed esegue azioni o spiega i passaggi con terzi (Treats me as a Valued Customer)", c:"Comunica in modo chiaro e sicuro usando parole semplici (Handles Professionally)", d:"Fornisce consigli utili per il futuro in modo proattivo (Knowledge to Handle Request)", ok:"B" }
+      ]
+    };
+
+    /* =========================================================================
+       3. MOTORE AUDIO STUDIO TV (ZERO APPLAUSI AUDIO — SOLO EFFETTI STUDIO)
+       ========================================================================= */
+    let audioEnabled = true;
+    let audioCtx = null;
+    let tensionInterval = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function toggleAudio() {
+      audioEnabled = !audioEnabled;
+      document.getElementById('btn-audio-welcome').textContent = audioEnabled ? '🔊 Audio ON' : '🔇 Audio OFF';
+      document.getElementById('btn-audio-game').textContent = audioEnabled ? '🔊 Audio' : '🔇 Muto';
+      if (!audioEnabled) stopTensionMusic();
+    }
+
+    function playTone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+      if (!audioEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime + delay;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.03);
+      } catch (e) {}
+    }
+
+    function sfxLightsDown() {
+      playTone(110, 0.9, 'triangle', 0.18, 0);
+      playTone(164.81, 0.85, 'sine', 0.14, 0.08);
+      playTone(220, 0.8, 'sine', 0.12, 0.16);
+    }
+
+    function sfxLockAnswer() {
+      [110, 146.83, 196, 246.94].forEach((f, i) => playTone(f, 1.35, i % 2 ? 'sine' : 'triangle', 0.13, 0));
+    }
+
+    function sfxCorrectChime() {
+      // Squillo musicale orchestrale (senza applausi audio: usiamo emoticon 👏!)
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((f, idx) => playTone(f, 0.55, 'triangle', 0.16, idx * 0.09));
+    }
+
+    function sfxWrongAnswer() {
+      playTone(185, 0.45, 'sawtooth', 0.14, 0);
+      playTone(130.81, 0.95, 'sawtooth', 0.16, 0.22);
+    }
+
+    function startTensionMusic(level) {
+      stopTensionMusic();
+      if (!audioEnabled) return;
+      let step = 0;
+      const baseFreq = level <= 5 ? 98 : level <= 10 ? 110 : level <= 15 ? 123.47 : 130.81;
+      const tempo = level <= 5 ? 650 : level <= 10 ? 550 : level <= 15 ? 460 : 390;
+      tensionInterval = setInterval(() => {
+        if (!audioEnabled) return;
+        const mult = [1, 1.189, 1.334, 1.498][step % 4];
+        playTone(baseFreq * mult, 0.34, 'sine', 0.075, 0);
+        if (step % 2 === 0) playTone(55, 0.18, 'triangle', 0.09, 0);
+        step++;
+      }, tempo);
+    }
+
+    function stopTensionMusic() {
+      if (tensionInterval) { clearInterval(tensionInterval); tensionInterval = null; }
+    }
+
+    /* =========================================================================
+       4. EMOTICON APPLAUSI ANIMATA (👏) & CORIANDOLI
+       ========================================================================= */
+    function triggerClapEmoticonBurst(count = 14) {
+      const stage = document.getElementById('applause-emoji-stage');
+      if (!stage) return;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-clap';
+        el.textContent = i % 3 === 0 ? '👏✨' : '👏';
+        el.style.left = (15 + Math.random() * 62) + 'vw';
+        el.style.top = (42 + Math.random() * 34) + 'vh';
+        el.style.animationDelay = (Math.random() * 0.35) + 's';
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 2100);
+      }
+    }
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const pieces = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 200,
+        w: 8 + Math.random() * 6,
+        h: 12 + Math.random() * 8,
+        c: ['#F6C445', '#38bdf8', '#22c55e', '#ffffff', '#f97316'][Math.floor(Math.random() * 5)],
+        vy: 3 + Math.random() * 4,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * 360
+      }));
+      let frames = 0;
+      function anim() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot * Math.PI / 180);
+          ctx.fillStyle = p.c;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) requestAnimationFrame(anim);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      anim();
+    }
+
+    /* =========================================================================
+       5. STORAGE, ANALYTICS (TENTATIVI OPERATORI + % ERRORE DOMANDE) & WEBHOOK
+       ========================================================================= */
+    const STORAGE_LOGS_KEY = 'maestri_chiamata_logs_v1';
+    const STORAGE_GAMES_KEY = 'maestri_chiamata_games_v1';
+    const STORAGE_CLOUD_GAMES_KEY = 'maestri_chiamata_cloud_games_v1';
+    const STORAGE_WEBHOOK_KEY = 'maestri_chiamata_webhook_v1';
+    const DEFAULT_WEBHOOK_URL = 'https://script.google.com/a/macros/transcom.com/s/AKfycbwV4m-9BFT8Bz5FFAnTkq86Cqg3y4OQhCkNZYURYO7UM8DhcKd7ncp_rlkxfQNg1E64/exec';
+    const STORAGE_CUSTOM_Q_KEY = 'maestri_chiamata_custom_questions_v1';
+    const DEFAULT_QUESTIONS_BACKUP = JSON.parse(JSON.stringify(QUESTIONS_DB));
+
+    function getWebhookUrl() {
+      const saved = (localStorage.getItem(STORAGE_WEBHOOK_KEY) || '').trim();
+      return saved || DEFAULT_WEBHOOK_URL;
+    }
+
+    (function loadCustomQuestionsFromStorage() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_Q_KEY));
+        if (saved && typeof saved === 'object') {
+          Object.keys(saved).forEach(lvl => {
+            if (QUESTIONS_DB[lvl]) QUESTIONS_DB[lvl] = saved[lvl];
+          });
+        }
+      } catch (e) {}
+    })();
+
+    function getLogs() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_LOGS_KEY)) || []; } catch (e) { return []; }
+    }
+    function getGames() {
+      let local = [];
+      let cloud = [];
+      try { local = JSON.parse(localStorage.getItem(STORAGE_GAMES_KEY)) || []; } catch (e) {}
+      try { cloud = JSON.parse(localStorage.getItem(STORAGE_CLOUD_GAMES_KEY)) || []; } catch (e) {}
+      const seen = new Set();
+      const merged = [];
+      [...local, ...cloud].forEach(g => {
+        const sig = `${g.player}|${g.timestamp}|${g.reachedLevel}|${g.totalTimeMs || 0}`;
+        if (!seen.has(sig)) {
+          seen.add(sig);
+          merged.push(g);
+        }
+      });
+      return merged;
+    }
+
+    async function syncCloudLeaderboard(manualClick = false) {
+      const url = getWebhookUrl();
+      const badge = document.getElementById('cloud-sync-badge');
+      if (!url) {
+        if (badge) badge.textContent = 'Modalità locale attiva (inserisci URL Google Sheets in Area Riservata per sincronizzare il team)';
+        return;
+      }
+      if (badge) badge.textContent = '⏳ Sincronizzazione classifica del team in corso...';
+      try {
+        const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'action=get_leaderboard');
+        const data = await res.json();
+        const remoteGames = Array.isArray(data) ? data : (Array.isArray(data.games) ? data.games : []);
+        if (remoteGames.length > 0) {
+          localStorage.setItem(STORAGE_CLOUD_GAMES_KEY, JSON.stringify(remoteGames));
+          renderWelcomeTop3();
+          if (!document.getElementById('modal-leaderboard').classList.contains('hidden')) {
+            openLeaderboardModal(false);
+          }
+        }
+        if (badge) badge.textContent = `☁️ Classifica Team sincronizzata (${new Date().toLocaleTimeString('it-IT')})`;
+      } catch (e) {
+        if (badge) badge.textContent = manualClick
+          ? '⚠️ Invio attivo; per leggere dal foglio assicurati che lo script Google restituisca JSON su GET.'
+          : '☁️ Invio automatico Google Sheets attivo';
+      }
+    }
+
+    function toggleFullscreenMode() {
+      try {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function getPhaseInfo(tema, level) {
+      const t = (tema || '').toLowerCase();
+      if (t.includes('what') || t.includes('cosa accade') || t.includes('paraphrasing') || t.includes('step in') || t.includes('transferred')) {
+        return { id: '2', name: "2. What's Happening? (Discover)" };
+      }
+      if (t.includes('smart') || t.includes('soluzioni') || t.includes('bad news') || t.includes('confused') || t.includes('impatient') || t.includes('hold')) {
+        return { id: '3', name: "3. Smart Solutions (Deliver)" };
+      }
+      if (t.includes('clever') || t.includes('chiusura') || t.includes('behaviors') || t.includes('finale')) {
+        return { id: '4', name: "4. Clever Close & Behaviors" };
+      }
+      if (level >= 16) return { id: '4', name: "4. Clever Close & Behaviors" };
+      return { id: '1', name: "1. Start Strong & Pilastri" };
+    }
+
+    function buildCoachingTip(qObj, correctText, isCorrect) {
+      const tema = qObj.tema || 'Universal Call Flow';
+      if (isCorrect) {
+        return `Ottimo Call Control su "${tema}": "${correctText}" rispetta in pieno gli standard PayPal.`;
+      }
+      return `Focus "${tema}": la scelta più efficace per guidare il cliente è "${correctText}".`;
+    }
+
+    function showCoachingPill(text, isError = false) {
+      const box = document.getElementById('coaching-pill-box');
+      const title = document.getElementById('coaching-pill-title');
+      const body = document.getElementById('coaching-pill-text');
+      if (!box || !body) return;
+      box.classList.toggle('is-error', isError);
+      title.textContent = isError
+        ? '💡 PILLOLA DI COACHING • COSA FARE IN CHIAMATA'
+        : '💡 PILLOLA DI COACHING • COMPORTAMENTO VINCENTE';
+      body.textContent = text;
+      box.classList.remove('hidden');
+    }
+
+    function hideCoachingPill() {
+      const box = document.getElementById('coaching-pill-box');
+      if (box) box.classList.add('hidden');
+    }
+
+    function recordAnswerLog(entry) {
+      const logs = getLogs();
+      logs.push(entry);
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      sendToWebhook({ type: 'answer_log', ...entry });
+    }
+
+    function recordGameSummary(summary) {
+      const games = getGames();
+      games.push(summary);
+      localStorage.setItem(STORAGE_GAMES_KEY, JSON.stringify(games));
+      sendToWebhook({ type: 'game_summary', ...summary });
+    }
+
+    function sendToWebhook(payload) {
+      const url = getWebhookUrl();
+      if (!url) return;
+      try {
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. CORE GAME ENGINE
+       ========================================================================= */
+    let state = {
+      playerName: '',
+      currentLevel: 1,
+      lifelines: [false, false, false], // false = disponibile, true = usato
+      currentQuestionObj: null,
+      shuffledOptions: [],
+      correctIndex: 0,
+      eliminatedIndices: [],
+      answersRevealed: false,
+      locked: false,
+      timerTotalMs: 15000,
+      timerLeftMs: 15000,
+      timerRafId: null,
+      timerLastTs: 0,
+      lastBeepSec: -1,
+      usedVariants: {},
+      totalElapsedMs: 0,
+      questionElapsedMs: 0
+    };
+    function formatRaceClock(ms) {
+      const clamped = Math.max(0, Math.ceil(ms));
+      const secs = Math.floor(clamped / 1000);
+      const millis = clamped % 1000;
+      return `${String(secs).padStart(2, '0')}<span class="timer-ms">.${String(millis).padStart(3, '0')}</span>`;
+    }
+
+    function formatTotalTimeDisplay(ms) {
+      if (ms === null || ms === undefined || ms <= 0) return '-';
+      const totalSec = ms / 1000;
+      return totalSec.toFixed(3) + 's';
+    }
+
+    function updateTimerUI(statusLbl) {
+      document.getElementById('timer-number').innerHTML = formatRaceClock(state.timerLeftMs);
+      if (statusLbl) document.getElementById('timer-status-lbl').textContent = statusLbl;
+      const ring = document.getElementById('timer-ring');
+      const ratio = Math.max(0, state.timerLeftMs / state.timerTotalMs);
+      ring.style.strokeDashoffset = (283 * (1 - ratio)).toFixed(1);
+      const med = document.getElementById('timer-medallion');
+      med.classList.toggle('urgent', state.answersRevealed && !state.locked && state.timerLeftMs <= 5000);
+    }
+
+    function getReadingTimeForLevel(lvl) {
+      if (lvl <= 5) return 30;
+      if (lvl <= 10) return 40;
+      if (lvl <= 15) return 50;
+      return 60;
+    }
+
+    function stopTimer() {
+      if (state.timerRafId) { cancelAnimationFrame(state.timerRafId); state.timerRafId = null; }
+    }
+
+    function startPrecisionCountdown(durationMs, statusLbl, beepFreq, onExpire) {
+      stopTimer();
+      state.timerTotalMs = durationMs;
+      state.timerLeftMs = durationMs;
+      state.timerLastTs = performance.now();
+      state.lastBeepSec = Math.ceil(durationMs / 1000);
+      updateTimerUI(statusLbl);
+
+      function tick(now) {
+        if (state.locked) return;
+        const dt = now - state.timerLastTs;
+        state.timerLastTs = now;
+        state.timerLeftMs = Math.max(0, state.timerLeftMs - dt);
+        updateTimerUI(statusLbl);
+
+        const secCeil = Math.ceil(state.timerLeftMs / 1000);
+        if (secCeil < state.lastBeepSec) {
+          state.lastBeepSec = secCeil;
+          if (secCeil <= 5 && secCeil > 0) {
+            playTone(beepFreq, 0.07, 'sine', 0.11, 0);
+          }
+        }
+
+        if (state.timerLeftMs <= 0) {
+          stopTimer();
+          onExpire();
+        } else {
+          state.timerRafId = requestAnimationFrame(tick);
+        }
+      }
+      state.timerRafId = requestAnimationFrame(tick);
+    }
+
+    function updateCallFlowHighlight(tema) {
+      const t = (tema || '').toLowerCase();
+      let activePhase = '1';
+      if (t.includes('what') || t.includes('cosa accade') || t.includes('paraphrasing') || t.includes('step in') || t.includes('transferred')) activePhase = '2';
+      else if (t.includes('smart') || t.includes('soluzioni') || t.includes('bad news') || t.includes('confused') || t.includes('impatient') || t.includes('hold')) activePhase = '3';
+      else if (t.includes('clever') || t.includes('chiusura') || t.includes('behaviors') || t.includes('finale')) activePhase = '4';
+
+      document.querySelectorAll('#callflow-indicator .cf-pill').forEach(p => {
+        p.classList.toggle('active', p.dataset.phase === activePhase);
+      });
+    }
+
+    function setBanner(html, type = '') {
+      const pill = document.getElementById('studio-banner-pill');
+      pill.className = 'banner-pill' + (type ? ' ' + type : '');
+      pill.innerHTML = html;
+    }
+
+    function renderLadder() {
+      const list = document.getElementById('ladder-list');
+      if (!list) return;
+      const reversedGrades = GRADES.slice().reverse();
+      list.innerHTML = reversedGrades.map(g => {
+        const isCurrent = g.level === state.currentLevel;
+        const isPassed = g.level < state.currentLevel;
+        const cls = [
+          'ladder-row',
+          g.milestone ? 'milestone' : '',
+          isPassed ? 'passed' : '',
+          isCurrent ? 'current' : ''
+        ].filter(Boolean).join(' ');
+        return `
+          <div class="${cls}">
+            <span>${String(g.level).padStart(2, '0')} • ${g.title}</span>
+            <span>${isPassed ? '✓' : (g.milestone ? '★' : '')}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startNewGame() {
+      const nome = document.getElementById('input-nome').value.trim();
+      const cognome = document.getElementById('input-cognome').value.trim();
+      const errBox = document.getElementById('welcome-error-box');
+
+      if (!nome || !cognome) {
+        errBox.textContent = 'Inserisci sia il Nome che il Cognome del concorrente per entrare in studio.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+      initAudio();
+
+      state.playerName = `${nome} ${cognome}`;
+      state.currentLevel = 1;
+      state.lifelines = [false, false, false];
+      state.usedVariants = {};
+      state.totalElapsedMs = 0;
+      state.questionElapsedMs = 0;
+
+      document.getElementById('hud-player-name').textContent = '👤 ' + state.playerName;
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+
+      renderWelcomeTop3();
+      [0, 1, 2].forEach(idx => document.getElementById('ll-' + idx).classList.remove('used'));
+      prepareStudioLobby();
+    }
+
+    function prepareStudioLobby() {
+      stopTimer();
+      stopTensionMusic();
+      hideCoachingPill();
+      document.body.classList.remove('lights-down');
+
+      state.currentLevel = 1;
+      state.answersRevealed = false;
+      state.locked = true;
+      state.timerTotalMs = 30000;
+      state.timerLeftMs = 30000;
+      document.getElementById('timer-ring').style.stroke = '#F6C445';
+      updateTimerUI('PRONTO');
+
+      document.getElementById('q-meta-tag').textContent = `BENVENUTO IN STUDIO • ${state.playerName.toUpperCase()}`;
+      document.getElementById('q-main-text').textContent = 'Sei in postazione nello studio di MAESTRI DELLA CHIAMATA! Premi il pulsante qui sotto quando sei pronto per avviare la prima domanda.';
+      setBanner('🎬 Postazione pronta! Clicca su "INIZIA LA PARTITA" per partire.');
+
+      document.getElementById('start-match-wrap').classList.remove('hidden');
+      document.getElementById('reveal-cta-wrap').classList.add('hidden');
+      document.getElementById('answers-grid').classList.add('hidden');
+      renderLadder();
+    }
+
+    function beginMatchInStudio() {
+      initAudio();
+      document.getElementById('start-match-wrap').classList.add('hidden');
+      loadLevel(1);
+    }
+
+    function loadLevel(lvl) {
+      stopTimer();
+      stopTensionMusic();
+      hideCoachingPill();
+      document.body.classList.add('lights-down');
+      sfxLightsDown();
+
+      state.currentLevel = lvl;
+      state.answersRevealed = false;
+      state.locked = false;
+      state.eliminatedIndices = [];
+      state.questionElapsedMs = 0;
+
+      const pool = QUESTIONS_DB[lvl];
+      const used = state.usedVariants[lvl] || [];
+      let available = pool.filter(q => !used.includes(q.v));
+      if (available.length === 0) { state.usedVariants[lvl] = []; available = pool; }
+      const picked = available[Math.floor(Math.random() * available.length)];
+      state.usedVariants[lvl] = [...(state.usedVariants[lvl] || []), picked.v];
+      state.currentQuestionObj = picked;
+
+      // Mescolamento dinamico delle 4 opzioni
+      const rawOpts = [
+        { key: 'A', text: picked.a },
+        { key: 'B', text: picked.b },
+        { key: 'C', text: picked.c },
+        { key: 'D', text: picked.d }
+      ];
+      for (let i = rawOpts.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [rawOpts[i], rawOpts[j]] = [rawOpts[j], rawOpts[i]];
+      }
+      state.shuffledOptions = rawOpts;
+      state.correctIndex = rawOpts.findIndex(o => o.key === picked.ok);
+
+      const readSeconds = getReadingTimeForLevel(lvl);
+      document.getElementById('timer-ring').style.stroke = '#38bdf8';
+
+      const gradeObj = GRADES[lvl - 1];
+      document.getElementById('q-meta-tag').textContent = `LIVELLO ${lvl} / 20 • GRADO: ${gradeObj.title.toUpperCase()} (${picked.v})`;
+      document.getElementById('q-main-text').textContent = picked.q;
+      updateCallFlowHighlight(picked.tema);
+
+      document.getElementById('start-match-wrap').classList.add('hidden');
+      document.getElementById('reveal-cta-wrap').classList.remove('hidden');
+      document.getElementById('answers-grid').classList.add('hidden');
+
+      [0, 1, 2, 3].forEach(i => {
+        const btn = document.getElementById('ans-btn-' + i);
+        btn.className = 'hex-ans';
+        btn.disabled = false;
+        document.getElementById('ans-txt-' + i).textContent = rawOpts[i].text;
+      });
+
+      setBanner(`📖 Tempo lettura domanda: ${readSeconds}.000s (puoi aprire le risposte in qualsiasi momento)`);
+      renderLadder();
+
+      startPrecisionCountdown(readSeconds * 1000, 'LETTURA', 660, () => {
+        if (!state.answersRevealed && !state.locked) {
+          revealAnswersAndStartTimer();
+        }
+      });
+    }
+
+    function revealAnswersAndStartTimer() {
+      if (state.answersRevealed) return;
+      stopTimer();
+      state.answersRevealed = true;
+      document.getElementById('reveal-cta-wrap').classList.add('hidden');
+      document.getElementById('answers-grid').classList.remove('hidden');
+
+      document.getElementById('timer-ring').style.stroke = '#F6C445';
+
+      setBanner('⏱️ Scegli la tua risposta prima che scada il tempo!');
+      startTensionMusic(state.currentLevel);
+
+      startPrecisionCountdown(state.currentQuestionObj.t * 1000, 'RISPOSTE', 880, () => {
+        handleTimeout();
+      });
+    }
+
+    function useFiftyFifty(slotIdx) {
+      if (state.lifelines[slotIdx] || state.locked || !state.answersRevealed) return;
+      state.lifelines[slotIdx] = true;
+      document.getElementById('ll-' + slotIdx).classList.add('used');
+
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== state.correctIndex);
+      for (let i = wrongIndices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [wrongIndices[i], wrongIndices[j]] = [wrongIndices[j], wrongIndices[i]];
+      }
+      const toRemove = wrongIndices.slice(0, 2);
+      state.eliminatedIndices = toRemove;
+      toRemove.forEach(idx => {
+        const btn = document.getElementById('ans-btn-' + idx);
+        btn.classList.add('eliminated');
+        btn.disabled = true;
+      });
+
+      // Porta il timer a 30 secondi (+5s rispetto ai 25s precedenti)
+      playTone(660, 0.25, 'triangle', 0.16, 0);
+      setBanner('✂️ 50:50 attivato! Due risposte eliminate e timer portato a 30.000 secondi!');
+      startPrecisionCountdown(30000, '50:50 +30S', 880, () => {
+        handleTimeout();
+      });
+    }
+
+    function handleAnswerClick(idx) {
+      if (!state.answersRevealed || state.locked || state.eliminatedIndices.includes(idx)) return;
+      state.locked = true;
+      stopTimer();
+      stopTensionMusic();
+
+      const spentThisQuestionMs = Math.max(1, Math.round(state.timerTotalMs - state.timerLeftMs));
+      state.questionElapsedMs = spentThisQuestionMs;
+      state.totalElapsedMs += spentThisQuestionMs;
+
+      const chosenBtn = document.getElementById('ans-btn-' + idx);
+      chosenBtn.classList.add('state-locked');
+      sfxLockAnswer();
+      setBanner("🔥 È LA TUA RISPOSTA DEFINITIVA? L'ACCENDIAMO!", 'lock');
+
+      const isRight = idx === state.correctIndex;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      setTimeout(() => {
+        chosenBtn.classList.remove('state-locked');
+        if (isRight) {
+          chosenBtn.classList.add('state-correct');
+          sfxCorrectChime();
+          triggerClapEmoticonBurst(16);
+
+          const gradeTitle = GRADES[state.currentLevel - 1].title;
+          const correctText = state.shuffledOptions[state.correctIndex].text;
+          const phaseObj = getPhaseInfo(state.currentQuestionObj.tema, state.currentLevel);
+          setBanner(`<span class="clap-emoji-burst">👏</span> RISPOSTA ESATTA! GRADO RAGGIUNTO: ${gradeTitle.toUpperCase()} <span class="clap-emoji-burst">👏</span>`, 'win');
+          showCoachingPill(buildCoachingTip(state.currentQuestionObj, correctText, true), false);
+
+          recordAnswerLog({
+            timestamp: new Date().toLocaleString('it-IT'),
+            player: state.playerName,
+            level: state.currentLevel,
+            variant: state.currentQuestionObj.v,
+            phase: phaseObj.name,
+            question: state.currentQuestionObj.q,
+            chosenText: state.shuffledOptions[idx].text,
+            correctText,
+            elapsedMs: state.questionElapsedMs,
+            outcome: 'CORRETTA'
+          });
+
+          setTimeout(() => {
+            if (state.currentLevel >= 20) {
+              finishGame(true, 20, null);
+            } else {
+              loadLevel(state.currentLevel + 1);
+            }
+          }, 2600);
+        } else {
+          // Risposta errata in rosso + risposta corretta che lampeggia in verde sul tabellone
+          chosenBtn.classList.add('state-wrong');
+          const correctBtn = document.getElementById('ans-btn-' + state.correctIndex);
+          correctBtn.classList.add('state-correct');
+          sfxWrongAnswer();
+
+          const correctText = state.shuffledOptions[state.correctIndex].text;
+          const phaseObj = getPhaseInfo(state.currentQuestionObj.tema, state.currentLevel);
+          setBanner(`❌ RISPOSTA ERRATA! La risposta corretta era la ${letters[state.correctIndex]}`, 'lose');
+          showCoachingPill(buildCoachingTip(state.currentQuestionObj, correctText, false), true);
+
+          recordAnswerLog({
+            timestamp: new Date().toLocaleString('it-IT'),
+            player: state.playerName,
+            level: state.currentLevel,
+            variant: state.currentQuestionObj.v,
+            phase: phaseObj.name,
+            question: state.currentQuestionObj.q,
+            chosenText: state.shuffledOptions[idx].text,
+            correctText,
+            elapsedMs: state.questionElapsedMs,
+            outcome: 'ERRATA'
+          });
+
+          setTimeout(() => {
+            finishGame(false, state.currentLevel - 1, {
+              q: `L${state.currentLevel} (${state.currentQuestionObj.v}): ${state.currentQuestionObj.q}`,
+              a: `✅ ${letters[state.correctIndex]}: ${correctText}`
+            });
+          }, 3800);
+        }
+      }, 1550);
+    }
+
+    function handleTimeout() {
+      if (state.locked) return;
+      state.locked = true;
+      stopTensionMusic();
+      sfxWrongAnswer();
+
+      state.questionElapsedMs = state.timerTotalMs;
+      state.totalElapsedMs += state.timerTotalMs;
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const correctBtn = document.getElementById('ans-btn-' + state.correctIndex);
+      const correctText = state.shuffledOptions[state.correctIndex].text;
+      const phaseObj = getPhaseInfo(state.currentQuestionObj.tema, state.currentLevel);
+      correctBtn.classList.add('state-correct');
+      setBanner(`⏰ TEMPO SCADUTO! La risposta corretta era la ${letters[state.correctIndex]}`, 'lose');
+      showCoachingPill(buildCoachingTip(state.currentQuestionObj, correctText, false), true);
+
+      recordAnswerLog({
+        timestamp: new Date().toLocaleString('it-IT'),
+        player: state.playerName,
+        level: state.currentLevel,
+        variant: state.currentQuestionObj.v,
+        phase: phaseObj.name,
+        question: state.currentQuestionObj.q,
+        chosenText: 'TEMPO SCADUTO',
+        correctText,
+        elapsedMs: state.questionElapsedMs,
+        outcome: 'SCADUTA'
+      });
+
+      setTimeout(() => {
+        finishGame(false, state.currentLevel - 1, {
+          q: `L${state.currentLevel} (${state.currentQuestionObj.v}): ${state.currentQuestionObj.q}`,
+          a: `✅ ${letters[state.correctIndex]}: ${correctText}`
+        });
+      }, 3800);
+    }
+
+    function finishGame(isChampion, reachedLevel, reviewObj) {
+      stopTimer();
+      stopTensionMusic();
+      document.body.classList.remove('lights-down');
+
+      const gradeName = reachedLevel > 0 ? GRADES[reachedLevel - 1].title : 'Nessuno';
+      const remainingLL = state.lifelines.filter(u => !u).length;
+
+      recordGameSummary({
+        timestamp: new Date().toLocaleString('it-IT'),
+        player: state.playerName,
+        reachedLevel,
+        grade: gradeName,
+        totalTimeMs: state.totalElapsedMs,
+        isChampion
+      });
+
+      document.getElementById('end-emoji').textContent = isChampion ? '👑' : '🎯';
+      document.getElementById('end-title').textContent = isChampion ? 'SEI IL RE DEL CALL CONTROL!' : 'SCALATA TERMINATA';
+      document.getElementById('end-subtitle').textContent = isChampion
+        ? `Straordinario ${state.playerName}! Hai completato tutti i 20 livelli in ${formatTotalTimeDisplay(state.totalElapsedMs)}!`
+        : `Ottima prova ${state.playerName}! Grado raggiunto: ${gradeName} (Tempo: ${formatTotalTimeDisplay(state.totalElapsedMs)}).`;
+      document.getElementById('end-stat-lvl').textContent = `${reachedLevel} / 20`;
+      document.getElementById('end-stat-grade').textContent = gradeName;
+      document.getElementById('end-stat-ll').textContent = `${remainingLL} / 3`;
+
+      const revBox = document.getElementById('end-review-box');
+      if (reviewObj) {
+        document.getElementById('end-review-q').textContent = reviewObj.q;
+        document.getElementById('end-review-a').textContent = reviewObj.a;
+        revBox.classList.remove('hidden');
+      } else {
+        revBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-endgame').classList.remove('hidden');
+      renderWelcomeTop3();
+      if (isChampion || reachedLevel >= 10) {
+        launchConfetti();
+        triggerClapEmoticonBurst(20);
+      }
+    }
+
+    function playAgainSamePlayer() {
+      closeModal('modal-endgame');
+      state.currentLevel = 1;
+      state.lifelines = [false, false, false];
+      state.totalElapsedMs = 0;
+      state.questionElapsedMs = 0;
+      [0, 1, 2].forEach(idx => document.getElementById('ll-' + idx).classList.remove('used'));
+      loadLevel(1);
+    }
+
+    function closeGameToHome() {
+      closeModal('modal-endgame');
+      stopTimer();
+      stopTensionMusic();
+      document.body.classList.remove('lights-down');
+      renderWelcomeTop3();
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-welcome').classList.remove('hidden');
+    }
+
+    function renderWelcomeTop3() {
+      const top3 = computeOperatorStats().slice(0, 3);
+      const medals = ['🥇', '🥈', '🥉'];
+
+      const container = document.getElementById('welcome-top3-grid');
+      if (container) {
+        container.innerHTML = [0, 1, 2].map(idx => {
+          const s = top3[idx];
+          if (!s) {
+            return `
+              <div class="top3-card rank-${idx + 1}">
+                <div class="top3-medal">${medals[idx]}</div>
+                <div class="top3-name" style="color:#64748b;">Posto Libero</div>
+                <div class="top3-grade">—</div>
+                <div class="top3-time">--.---s</div>
+              </div>
+            `;
+          }
+          return `
+            <div class="top3-card rank-${idx + 1}">
+              <div class="top3-medal">${medals[idx]}</div>
+              <div class="top3-name" title="${s.player}">${s.player}</div>
+              <div class="top3-grade">Lv.${s.maxLevel} • ${s.maxGrade}</div>
+              <div class="top3-time">⏱️ ${formatTotalTimeDisplay(s.bestTimeMs)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const studioList = document.getElementById('studio-top3-list');
+      if (studioList) {
+        studioList.innerHTML = [0, 1, 2].map(idx => {
+          const s = top3[idx];
+          if (!s) {
+            return `
+              <div class="studio-top3-row rank-${idx + 1}">
+                <div class="studio-top3-left">
+                  <span>${medals[idx]}</span>
+                  <span class="studio-top3-name" style="color:#64748b;">Posto Libero</span>
+                </div>
+                <span class="studio-top3-right">—</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="studio-top3-row rank-${idx + 1}">
+              <div class="studio-top3-left">
+                <span>${medals[idx]}</span>
+                <span class="studio-top3-name" title="${s.player}">${s.player}</span>
+              </div>
+              <span class="studio-top3-right">Lv.${s.maxLevel} • ${formatTotalTimeDisplay(s.bestTimeMs)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    /* =========================================================================
+       7. LEADERBOARD & ADMIN COACHING DASHBOARD (TENTATIVI & % ERRORI)
+       ========================================================================= */
+    function computeOperatorStats() {
+      const games = getGames();
+      const logs = getLogs();
+      const map = {};
+
+      games.forEach(g => {
+        if (!map[g.player]) {
+          map[g.player] = {
+            player: g.player,
+            gamesCount: 0,
+            maxLevel: 0,
+            maxGrade: 'Nessuno',
+            bestTimeMs: null,
+            lastOutcome: '-',
+            correct: 0,
+            errors: 0
+          };
+        }
+        const entry = map[g.player];
+        entry.gamesCount++;
+        const runTime = typeof g.totalTimeMs === 'number' && g.totalTimeMs > 0 ? g.totalTimeMs : null;
+
+        if (g.reachedLevel > entry.maxLevel) {
+          entry.maxLevel = g.reachedLevel;
+          entry.maxGrade = g.grade;
+          entry.bestTimeMs = runTime;
+        } else if (g.reachedLevel === entry.maxLevel && runTime !== null) {
+          if (entry.bestTimeMs === null || runTime < entry.bestTimeMs) {
+            entry.bestTimeMs = runTime;
+          }
+        }
+        entry.lastOutcome = g.isChampion ? '👑 RE (20/20)' : `Livello ${g.reachedLevel}/20`;
+      });
+
+      logs.forEach(l => {
+        if (!map[l.player]) {
+          map[l.player] = {
+            player: l.player,
+            gamesCount: 1,
+            maxLevel: l.level,
+            maxGrade: GRADES[l.level - 1]?.title || 'Nessuno',
+            bestTimeMs: typeof l.elapsedMs === 'number' ? l.elapsedMs : null,
+            lastOutcome: '-',
+            correct: 0,
+            errors: 0
+          };
+        }
+        if (l.outcome === 'CORRETTA') map[l.player].correct++;
+        else map[l.player].errors++;
+      });
+
+      return Object.values(map).sort((a, b) => {
+        if (b.maxLevel !== a.maxLevel) return b.maxLevel - a.maxLevel;
+        const timeA = a.bestTimeMs !== null ? a.bestTimeMs : Number.MAX_SAFE_INTEGER;
+        const timeB = b.bestTimeMs !== null ? b.bestTimeMs : Number.MAX_SAFE_INTEGER;
+        if (timeA !== timeB) return timeA - timeB;
+        return b.correct - a.correct;
+      });
+    }
+
+    function computeQuestionErrorStats() {
+      const logs = getLogs();
+      const qMap = {};
+      logs.forEach(l => {
+        const key = `L${l.level}_${l.variant}`;
+        if (!qMap[key]) {
+          qMap[key] = { key, level: l.level, variant: l.variant, question: l.question, total: 0, errors: 0 };
+        }
+        qMap[key].total++;
+        if (l.outcome !== 'CORRETTA') qMap[key].errors++;
+      });
+      return Object.values(qMap)
+        .map(item => ({ ...item, errorPct: item.total ? Math.round((item.errors / item.total) * 100) : 0 }))
+        .sort((a, b) => b.errorPct - a.errorPct || b.errors - a.errors);
+    }
+
+    function computePhaseStats() {
+      const phases = [
+        { id: '1', name: "1. Start Strong & Pilastri", total: 0, correct: 0, errors: 0 },
+        { id: '2', name: "2. What's Happening? (Discover)", total: 0, correct: 0, errors: 0 },
+        { id: '3', name: "3. Smart Solutions (Deliver)", total: 0, correct: 0, errors: 0 },
+        { id: '4', name: "4. Clever Close & Behaviors", total: 0, correct: 0, errors: 0 }
+      ];
+      const byId = Object.fromEntries(phases.map(p => [p.id, p]));
+      getLogs().forEach(l => {
+        const qItem = (QUESTIONS_DB[l.level] || []).find(q => q.v === l.variant);
+        const info = getPhaseInfo(qItem ? qItem.tema : (l.phase || ''), l.level);
+        const target = byId[info.id] || phases[0];
+        target.total++;
+        if (l.outcome === 'CORRETTA') target.correct++;
+        else target.errors++;
+      });
+      return phases.map(p => ({
+        ...p,
+        accuracyPct: p.total ? Math.round((p.correct / p.total) * 100) : 0
+      }));
+    }
+
+    function openLeaderboardModal(triggerSync = true) {
+      const stats = computeOperatorStats();
+      const tbody = document.getElementById('leaderboard-tbody');
+      if (stats.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 18px; color: #94a3b8;">Nessuna partita registrata ancora.</td></tr>';
+      } else {
+        tbody.innerHTML = stats.map((s, idx) => `
+          <tr>
+            <td><strong>#${idx + 1}</strong></td>
+            <td><strong>${s.player}</strong></td>
+            <td>${s.maxLevel} / 20</td>
+            <td style="color: #F6C445; font-weight: 800;">${s.maxGrade}</td>
+            <td style="color: #38bdf8; font-family: monospace; font-weight: 800;">${formatTotalTimeDisplay(s.bestTimeMs)}</td>
+            <td>${s.gamesCount}</td>
+            <td>${s.lastOutcome}</td>
+          </tr>
+        `).join('');
+      }
+      document.getElementById('modal-leaderboard').classList.remove('hidden');
+      if (triggerSync) syncCloudLeaderboard(false);
+    }
+
+    function openAdminGate() {
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-err').classList.add('hidden');
+      document.getElementById('modal-admin-pin').classList.remove('hidden');
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      if (pin !== '0000') {
+        document.getElementById('admin-pin-err').classList.remove('hidden');
+        return;
+      }
+      closeModal('modal-admin-pin');
+      populateAdminDashboard();
+      document.getElementById('modal-admin-dash').classList.remove('hidden');
+    }
+
+    function switchAdminTab(tabName, btnEl) {
+      document.querySelectorAll('.admin-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      ['operators', 'phases', 'questions', 'editor', 'logs', 'export'].forEach(t => {
+        document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'editor') initQuestionEditorUI();
+    }
+
+    function initQuestionEditorUI() {
+      const lvlSel = document.getElementById('ed-level-sel');
+      if (lvlSel.options.length === 0) {
+        GRADES.forEach(g => {
+          const opt = document.createElement('option');
+          opt.value = g.level;
+          opt.textContent = `Livello ${g.level} — ${g.title}`;
+          lvlSel.appendChild(opt);
+        });
+      }
+      loadQuestionIntoEditor();
+    }
+
+    function loadQuestionIntoEditor() {
+      const lvl = parseInt(document.getElementById('ed-level-sel').value || '1', 10);
+      const vIdx = parseInt(document.getElementById('ed-variant-sel').value || '0', 10);
+      const item = QUESTIONS_DB[lvl][vIdx];
+      if (!item) return;
+      document.getElementById('ed-timer').value = item.t;
+      document.getElementById('ed-tema').value = item.tema;
+      document.getElementById('ed-question').value = item.q;
+      document.getElementById('ed-opt-a').value = item.a;
+      document.getElementById('ed-opt-b').value = item.b;
+      document.getElementById('ed-opt-c').value = item.c;
+      document.getElementById('ed-opt-d').value = item.d;
+      document.getElementById('ed-correct').value = item.ok;
+      document.getElementById('ed-feedback-msg').textContent = '';
+    }
+
+    function saveEditedQuestion() {
+      const lvl = parseInt(document.getElementById('ed-level-sel').value, 10);
+      const vIdx = parseInt(document.getElementById('ed-variant-sel').value, 10);
+      const qTxt = document.getElementById('ed-question').value.trim();
+      const optA = document.getElementById('ed-opt-a').value.trim();
+      const optB = document.getElementById('ed-opt-b').value.trim();
+      const optC = document.getElementById('ed-opt-c').value.trim();
+      const optD = document.getElementById('ed-opt-d').value.trim();
+      const msg = document.getElementById('ed-feedback-msg');
+
+      if (!qTxt || !optA || !optB || !optC || !optD) {
+        msg.style.color = '#f87171';
+        msg.textContent = '⚠️ Compila sia il testo della domanda che tutte e 4 le opzioni.';
+        return;
+      }
+
+      QUESTIONS_DB[lvl][vIdx] = {
+        v: 'V' + (vIdx + 1),
+        t: Math.max(5, parseInt(document.getElementById('ed-timer').value || '15', 10)),
+        tema: document.getElementById('ed-tema').value.trim(),
+        q: qTxt,
+        a: optA,
+        b: optB,
+        c: optC,
+        d: optD,
+        ok: document.getElementById('ed-correct').value
+      };
+
+      localStorage.setItem(STORAGE_CUSTOM_Q_KEY, JSON.stringify(QUESTIONS_DB));
+      msg.style.color = '#4ade80';
+      msg.textContent = `✅ Domanda Livello ${lvl} (V${vIdx + 1}) salvata e subito attiva nel gioco!`;
+    }
+
+    function resetQuestionsDatabase() {
+      localStorage.removeItem(STORAGE_CUSTOM_Q_KEY);
+      Object.keys(DEFAULT_QUESTIONS_BACKUP).forEach(lvl => {
+        QUESTIONS_DB[lvl] = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS_BACKUP[lvl]));
+      });
+      loadQuestionIntoEditor();
+      const msg = document.getElementById('ed-feedback-msg');
+      msg.style.color = '#38bdf8';
+      msg.textContent = '↺ Tutte le 100 domande originali sono state ripristinate.';
+    }
+
+    function exportQuestionsJSON() {
+      const blob = new Blob([JSON.stringify(QUESTIONS_DB, null, 2)], { type: 'application/json;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'domande_maestri_della_chiamata.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    function exportUpdatedGameHTML() {
+      let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const serializedDb = 'const QUESTIONS_DB = ' + JSON.stringify(QUESTIONS_DB, null, 6) + ';';
+      fullHtml = fullHtml.replace(/const QUESTIONS_DB = \{[\s\S]*?\n    \};/, serializedDb);
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'la_strada_verso_il_milione_aggiornato.html';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      const msg = document.getElementById('ed-feedback-msg');
+      if (msg) {
+        msg.style.color = '#38bdf8';
+        msg.textContent = '📦 File HTML completo scaricato con tutte le tue domande personalizzate!';
+      }
+    }
+
+    function populateAdminDashboard() {
+      const opStats = computeOperatorStats();
+      document.getElementById('admin-operators-tbody').innerHTML = opStats.length
+        ? opStats.map(s => {
+            const tot = s.correct + s.errors;
+            const acc = tot ? Math.round((s.correct / tot) * 100) : 0;
+            return `<tr>
+              <td><strong>${s.player}</strong></td>
+              <td>${s.gamesCount}</td>
+              <td>${s.maxLevel}/20</td>
+              <td style="color:#F6C445;">${s.maxGrade}</td>
+              <td style="color:#38bdf8; font-family:monospace; font-weight:800;">${formatTotalTimeDisplay(s.bestTimeMs)}</td>
+              <td>${s.correct}</td>
+              <td>${s.errors}</td>
+              <td><strong>${acc}%</strong></td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="8" style="text-align:center; padding:14px;">Nessun dato operatore disponibile.</td></tr>';
+
+      const phaseStats = computePhaseStats();
+      document.getElementById('admin-phases-cards').innerHTML = phaseStats.map(p => {
+        const barColor = p.total === 0 ? '#475569' : (p.accuracyPct >= 75 ? '#22c55e' : (p.accuracyPct >= 50 ? '#F6C445' : '#ef4444'));
+        return `
+          <div class="phase-stat-card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-size:0.84rem; color:#FFF8C9;">${p.name}</strong>
+              <span style="font-size:0.86rem; font-weight:900; color:${barColor};">${p.total ? p.accuracyPct + '%' : 'N/D'}</span>
+            </div>
+            <div style="font-size:0.74rem; color:#94a3b8; margin-top:4px;">
+              Risposte: <strong>${p.total}</strong> • Esatte: <span style="color:#4ade80;">${p.correct}</span> • Errori: <span style="color:#f87171;">${p.errors}</span>
+            </div>
+            <div class="phase-bar-track">
+              <div class="phase-bar-fill" style="width:${p.accuracyPct}%; background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('admin-phases-tbody').innerHTML = phaseStats.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.total}</td>
+          <td style="color:#4ade80; font-weight:800;">${p.correct}</td>
+          <td style="color:#f87171; font-weight:800;">${p.errors}</td>
+          <td><span class="${p.accuracyPct >= 60 || p.total === 0 ? 'pill-ok' : 'pill-ko'}">${p.total ? p.accuracyPct + '%' : 'Nessun dato'}</span></td>
+        </tr>
+      `).join('');
+
+      const qStats = computeQuestionErrorStats();
+      document.getElementById('admin-questions-tbody').innerHTML = qStats.length
+        ? qStats.map(q => `<tr>
+            <td><strong>L${q.level} (${q.variant})</strong></td>
+            <td>${q.question}</td>
+            <td>${q.total}</td>
+            <td style="color:#f87171; font-weight:800;">${q.errors}</td>
+            <td><span class="${q.errorPct >= 50 ? 'pill-ko' : 'pill-ok'}">${q.errorPct}%</span></td>
+          </tr>`).join('')
+        : '<tr><td colspan="5" style="text-align:center; padding:14px;">Nessuna risposta registrata ancora.</td></tr>';
+
+      const logs = getLogs().slice().reverse();
+      document.getElementById('admin-logs-tbody').innerHTML = logs.length
+        ? logs.map(l => `<tr>
+            <td>${l.timestamp}</td>
+            <td><strong>${l.player}</strong></td>
+            <td>L${l.level} (${l.variant})</td>
+            <td>${l.question}</td>
+            <td>${l.chosenText}</td>
+            <td><span class="${l.outcome === 'CORRETTA' ? 'pill-ok' : 'pill-ko'}">${l.outcome}</span></td>
+          </tr>`).join('')
+        : '<tr><td colspan="6" style="text-align:center; padding:14px;">Nessuna risposta registrata ancora.</td></tr>';
+
+      document.getElementById('webhook-url-input').value = getWebhookUrl();
+    }
+
+    function saveWebhookUrl() {
+      const val = document.getElementById('webhook-url-input').value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_WEBHOOK_KEY, val);
+        document.getElementById('webhook-status-msg').textContent = '✅ URL Google Sheets salvato! Tutte le prossime partite verranno inviate e sincronizzate.';
+      } else {
+        localStorage.removeItem(STORAGE_WEBHOOK_KEY);
+        document.getElementById('webhook-url-input').value = DEFAULT_WEBHOOK_URL;
+        document.getElementById('webhook-status-msg').textContent = '✅ Ripristinato URL ufficiale Transcom Google Sheets.';
+      }
+      syncCloudLeaderboard(true);
+    }
+
+    function downloadCSV(kind) {
+      let rows = [];
+      let filename = 'report_maestri_chiamata.csv';
+
+      if (kind === 'operators') {
+        filename = 'statistiche_operatori_maestri_chiamata.csv';
+        rows.push(['Posizione', 'Operatore', 'Partite Giocate', 'Livello Massimo', 'Grado Massimo', 'Miglior Tempo (sec)', 'Risposte Esatte', 'Errori o Scadute', 'Percentuale Precisione']);
+        computeOperatorStats().forEach((s, idx) => {
+          const tot = s.correct + s.errors;
+          const acc = tot ? Math.round((s.correct / tot) * 100) + '%' : '0%';
+          const bestSec = s.bestTimeMs !== null ? (s.bestTimeMs / 1000).toFixed(3) : '-';
+          rows.push([idx + 1, s.player, s.gamesCount, s.maxLevel, s.maxGrade, bestSec, s.correct, s.errors, acc]);
+        });
+      } else if (kind === 'phases') {
+        filename = 'analisi_fasi_call_flow.csv';
+        rows.push(['Fase Universal Call Flow', 'Risposte Totali', 'Risposte Esatte', 'Errori o Scadute', 'Percentuale Precisione']);
+        computePhaseStats().forEach(p => {
+          rows.push([p.name, p.total, p.correct, p.errors, p.total ? p.accuracyPct + '%' : '0%']);
+        });
+      } else if (kind === 'questions') {
+        filename = 'percentuale_errori_domande.csv';
+        rows.push(['Livello', 'Variante', 'Domanda', 'Totale Risposte', 'Totale Errori', 'Percentuale Errore']);
+        computeQuestionErrorStats().forEach(q => {
+          rows.push([q.level, q.variant, q.question, q.total, q.errors, q.errorPct + '%']);
+        });
+      } else {
+        filename = 'registro_completo_risposte.csv';
+        rows.push(['Data e Ora', 'Operatore', 'Livello', 'Variante', 'Domanda', 'Risposta Scelta', 'Risposta Corretta', 'Esito']);
+        getLogs().forEach(l => {
+          rows.push([l.timestamp, l.player, l.level, l.variant, l.question, l.chosenText, l.correctText, l.outcome]);
+        });
+      }
+
+      const csvContent = '\uFEFF' + rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    renderWelcomeTop3();
+    syncCloudLeaderboard(false);
+  </script>
+</body>
+</html>
